@@ -1,0 +1,2061 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISEE Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f3ec; --surface: #ffffff; --surface-2: #faf8f3; --ink: #1c2333; --muted: #5f6879; --faint: #8b93a3; --line: #e6e0d4;
+  --primary: #3f4fd8; --primary-ink: #ffffff; --primary-soft: #e9ebff;
+  --good: #158a5c; --good-soft: #e1f5ec; --bad: #cc3b3b; --bad-soft: #fde9e9; --warn: #c27a12; --warn-soft: #fdf1dc;
+  --c-verbal: #7a4fd6; --c-quant: #0f8f8a; --c-reading: #d1495b; --c-math: #d98a1c; --c-mixed: #3f4fd8; --c-essay: #4d6178;
+  --shadow: 0 1px 2px rgba(28,35,51,.06), 0 4px 16px rgba(28,35,51,.06);
+  --shadow-lg: 0 2px 4px rgba(28,35,51,.06), 0 12px 32px rgba(28,35,51,.10);
+  --radius: 16px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12151d; --surface: #1a1f2b; --surface-2: #161a24; --ink: #e8ebf2; --muted: #a2aabb; --faint: #7a8296; --line: #2b3242;
+    --primary: #8c97ff; --primary-ink: #11142a; --primary-soft: #262b52;
+    --good: #43cf94; --good-soft: #15342a; --bad: #ff7d7d; --bad-soft: #3d1d22; --warn: #f0b14a; --warn-soft: #3a2c14;
+    --c-verbal: #a986f5; --c-quant: #3cc9c2; --c-reading: #f07a8a; --c-math: #f2ae4b; --c-mixed: #8c97ff; --c-essay: #9fb3c9;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25); --shadow-lg: 0 12px 32px rgba(0,0,0,.4);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12151d; --surface: #1a1f2b; --surface-2: #161a24; --ink: #e8ebf2; --muted: #a2aabb; --faint: #7a8296; --line: #2b3242;
+  --primary: #8c97ff; --primary-ink: #11142a; --primary-soft: #262b52;
+  --good: #43cf94; --good-soft: #15342a; --bad: #ff7d7d; --bad-soft: #3d1d22; --warn: #f0b14a; --warn-soft: #3a2c14;
+  --c-verbal: #a986f5; --c-quant: #3cc9c2; --c-reading: #f07a8a; --c-math: #f2ae4b; --c-mixed: #8c97ff; --c-essay: #9fb3c9;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25); --shadow-lg: 0 12px 32px rgba(0,0,0,.4);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; min-height: 100vh; }
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; margin: 0; }
+a { color: var(--primary); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+/* Header */
+header.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; gap: 16px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; font-family: Fraunces, serif; font-weight: 700; font-size: 20px; }
+.logo { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--c-verbal), var(--primary) 55%, var(--c-quant)); display: grid; place-items: center; color: #fff; font-size: 17px; box-shadow: var(--shadow); }
+nav.tabs { display: flex; gap: 4px; margin-left: 12px; }
+nav.tabs button { background: none; border: 0; padding: 8px 14px; border-radius: 10px; color: var(--muted); font-weight: 600; font-size: 15px; }
+nav.tabs button:hover { background: var(--surface); color: var(--ink); }
+nav.tabs button.on { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.spacer { flex: 1; }
+.lvl-pill { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: 14px; display: flex; gap: 6px; align-items: center; }
+.lvl-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+.icon-btn { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; width: 36px; height: 36px; display: grid; place-items: center; font-size: 16px; }
+
+main { padding: 28px 0 80px; }
+.view-enter { animation: fadeUp .28s ease both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Home */
+.hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: stretch; margin-bottom: 28px; }
+.hero-card { background: var(--surface); border-radius: 22px; padding: 28px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+.hero-card h1 { font-size: 34px; margin-bottom: 6px; }
+.hero-card p { color: var(--muted); margin: 0 0 18px; }
+.hero-card .blob { position: absolute; right: -40px; top: -40px; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, var(--primary-soft), transparent 70%); pointer-events: none; }
+.name-edit { background: none; border: 0; border-bottom: 2px dashed var(--line); padding: 0 2px; font: inherit; color: var(--primary); }
+.name-input { font: inherit; font-family: Fraunces, serif; font-size: 30px; border: 0; border-bottom: 2px solid var(--primary); background: transparent; color: var(--ink); width: 220px; outline: none; }
+.levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.level-btn { text-align: left; border: 2px solid var(--line); background: var(--surface-2); border-radius: 14px; padding: 12px 14px; transition: .15s; }
+.level-btn:hover { border-color: color-mix(in srgb, var(--primary) 50%, var(--line)); }
+.level-btn.on { border-color: var(--primary); background: var(--primary-soft); }
+.level-btn b { display: block; font-size: 15px; }
+.level-btn span { font-size: 12.5px; color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.stat { background: var(--surface); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; }
+.stat .k { font-size: 13px; color: var(--muted); font-weight: 600; }
+.stat .v { font-family: Fraunces, serif; font-size: 32px; font-weight: 700; }
+.stat .s { font-size: 12.5px; color: var(--faint); }
+.tip-card { grid-column: 1 / -1; background: var(--surface); border-radius: 18px; padding: 16px 18px; box-shadow: var(--shadow); font-size: 14px; color: var(--muted); display: flex; gap: 12px; align-items: flex-start; }
+.tip-card b { color: var(--ink); }
+.tip-card .bulb { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--warn-soft); color: var(--warn); font-weight: 700; }
+
+.sec-title { display: flex; align-items: baseline; justify-content: space-between; margin: 8px 0 14px; }
+.sec-title h2 { font-size: 22px; }
+.sec-title span { color: var(--muted); font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.card { --c: var(--primary); background: var(--surface); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); border: 1px solid transparent; text-align: left; display: flex; gap: 16px; align-items: flex-start; transition: transform .15s, box-shadow .15s, border-color .15s; width: 100%; }
+button.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--c) 35%, transparent); }
+.card .ic { flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-family: Fraunces, serif; font-weight: 700; font-size: 22px; color: var(--c); background: color-mix(in srgb, var(--c) 14%, var(--surface)); }
+.card h3 { font-size: 19px; margin-bottom: 4px; }
+.card p { margin: 0; color: var(--muted); font-size: 14px; }
+.card .meta { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); }
+.chip.c { background: color-mix(in srgb, var(--c) 12%, var(--surface)); border-color: transparent; color: var(--c); }
+.minibar { height: 6px; border-radius: 6px; background: var(--line); overflow: hidden; margin-top: 12px; }
+.minibar i { display: block; height: 100%; background: var(--c); border-radius: 6px; }
+.grid.small { grid-template-columns: repeat(2, 1fr); margin-top: 16px; }
+
+/* Setup */
+.back { background: none; border: 0; color: var(--muted); font-weight: 600; padding: 6px 0; margin-bottom: 10px; }
+.back:hover { color: var(--ink); }
+.setup { --c: var(--primary); background: var(--surface); border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; max-width: 780px; }
+.setup-head { padding: 26px 28px; background: linear-gradient(135deg, color-mix(in srgb, var(--c) 16%, var(--surface)), var(--surface)); display: flex; gap: 18px; align-items: center; border-bottom: 1px solid var(--line); }
+.setup-head .ic { width: 60px; height: 60px; border-radius: 16px; display: grid; place-items: center; font-family: Fraunces, serif; font-size: 26px; font-weight: 700; color: #fff; background: var(--c); flex: none; }
+.setup-head h1 { font-size: 28px; }
+.setup-head p { margin: 4px 0 0; color: var(--muted); }
+.setup-body { padding: 24px 28px 28px; display: grid; gap: 22px; }
+.field > label { display: block; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); margin-bottom: 10px; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg button { border: 2px solid var(--line); background: var(--surface-2); padding: 9px 16px; border-radius: 12px; font-weight: 600; font-size: 14.5px; }
+.seg button.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 12%, var(--surface)); color: var(--ink); }
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mode { border: 2px solid var(--line); background: var(--surface-2); border-radius: 14px; padding: 14px 16px; text-align: left; }
+.mode.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 10%, var(--surface)); }
+.mode b { display: block; margin-bottom: 2px; }
+.mode span { font-size: 13.5px; color: var(--muted); }
+.fmt-note { font-size: 14px; color: var(--muted); background: var(--surface-2); border: 1px dashed var(--line); border-radius: 12px; padding: 12px 14px; }
+.btn { border: 0; border-radius: 12px; padding: 12px 22px; font-weight: 700; font-size: 15.5px; background: var(--primary); color: var(--primary-ink); box-shadow: var(--shadow); transition: transform .1s, filter .15s; display: inline-flex; align-items: center; gap: 8px; }
+.btn:hover { filter: brightness(1.06); }
+.btn:active { transform: translateY(1px); }
+.btn.c { background: var(--c); color: #fff; }
+.btn.ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
+.btn.big { padding: 15px 28px; font-size: 17px; }
+.btn.danger { background: var(--bad); color: #fff; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Quiz */
+.quiz { --c: var(--primary); }
+.qbar { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; flex-wrap: wrap; }
+.qbar .title { font-weight: 700; display: flex; gap: 10px; align-items: center; }
+.qbar .title .dotc { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.qbar .count { color: var(--muted); font-size: 14px; font-weight: 600; }
+.progress { flex: 1; min-width: 120px; height: 8px; background: var(--line); border-radius: 8px; overflow: hidden; }
+.progress i { display: block; height: 100%; background: var(--c); border-radius: 8px; transition: width .3s; }
+.timer { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 15px; padding: 6px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); min-width: 74px; text-align: center; }
+.timer.low { background: var(--bad-soft); color: var(--bad); border-color: transparent; animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: .65; } }
+.qwrap { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
+.qwrap.split { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.passage { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px 30px; position: sticky; top: 84px; max-height: calc(100vh - 110px); overflow: auto; font-family: "Source Serif 4", Georgia, serif; font-size: 17.5px; line-height: 1.7; }
+.passage h3 { font-size: 20px; margin-bottom: 14px; }
+.passage p { margin: 0 0 14px; position: relative; }
+.passage p .pn { position: absolute; left: -22px; top: 3px; font-family: Inter, sans-serif; font-size: 11px; color: var(--faint); font-weight: 600; }
+.passage .poem { white-space: pre-line; margin-bottom: 16px; }
+.qcard { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px 28px; }
+.qtype { display: inline-flex; gap: 8px; align-items: center; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--c); margin-bottom: 6px; }
+.instr { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+.stem { font-size: 19px; line-height: 1.6; margin-bottom: 20px; }
+.stem .cap { font-family: Fraunces, serif; font-size: 30px; letter-spacing: .04em; font-weight: 700; }
+.blank { display: inline-block; min-width: 80px; border-bottom: 2px solid var(--ink); margin: 0 3px; transform: translateY(-4px); }
+.seq { font-size: 21px; font-weight: 600; margin-top: 10px; letter-spacing: .02em; }
+.fig { display: block; margin: 6px 0 2px; max-width: 100%; height: auto; }
+.fig .shape { fill: color-mix(in srgb, var(--c) 10%, transparent); stroke: var(--ink); stroke-width: 2; }
+.fig .thin { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.fig text { fill: var(--ink); font: 600 15px Inter, sans-serif; }
+.fig-note { font-size: 12.5px; color: var(--faint); font-style: italic; margin-bottom: 4px; }
+table.data { border-collapse: collapse; margin: 4px 0 16px; font-size: 16px; min-width: 240px; }
+table.data caption { font-weight: 700; text-align: left; padding-bottom: 6px; font-size: 15px; }
+table.data th, table.data td { border: 1px solid var(--line); padding: 6px 14px; text-align: left; }
+table.data th { background: var(--surface-2); font-size: 14px; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .82em; line-height: 1.15; margin: 0 .12em; }
+.fr > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 .2em; }
+.fr > span:last-child { padding: 0 .2em; }
+.qc-cond { text-align: center; font-weight: 600; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px; margin-bottom: 12px; }
+.qc-grid { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.qc-col + .qc-col { border-left: 1px solid var(--line); }
+.qc-h { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); padding: 8px; text-align: center; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.qc-v { padding: 18px 14px; text-align: center; font-size: 19px; min-height: 70px; display: grid; place-items: center; }
+.choices { display: grid; gap: 10px; }
+.choice { display: flex; align-items: center; gap: 14px; text-align: left; border: 2px solid var(--line); background: var(--surface-2); border-radius: 14px; padding: 12px 16px; font-size: 17px; transition: border-color .12s, background .12s, transform .08s; min-height: 56px; }
+.choice:hover:not(:disabled) { border-color: color-mix(in srgb, var(--c) 55%, var(--line)); }
+.choice:active:not(:disabled) { transform: scale(.995); }
+.choice .letter { flex: none; width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; font-weight: 700; font-size: 14px; background: var(--surface); border: 1px solid var(--line); color: var(--muted); }
+.choice.sel { border-color: var(--c); background: color-mix(in srgb, var(--c) 10%, var(--surface)); }
+.choice.sel .letter { background: var(--c); color: #fff; border-color: transparent; }
+.choice.right { border-color: var(--good); background: var(--good-soft); }
+.choice.right .letter { background: var(--good); color: #fff; border-color: transparent; }
+.choice.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.choice.wrong .letter { background: var(--bad); color: #fff; border-color: transparent; }
+.choice.dim { opacity: .55; }
+.choice:disabled { cursor: default; }
+.choice .mark { margin-left: auto; font-weight: 700; font-size: 13px; }
+.feedback { margin-top: 18px; border-radius: 14px; padding: 16px 18px; animation: fadeUp .25s ease both; }
+.feedback.ok { background: var(--good-soft); }
+.feedback.no { background: var(--bad-soft); }
+.feedback h4 { margin: 0 0 6px; font-size: 16px; display: flex; gap: 8px; align-items: center; }
+.feedback.ok h4 { color: var(--good); }
+.feedback.no h4 { color: var(--bad); }
+.feedback .ex { font-size: 15.5px; line-height: 1.6; }
+.qnav { display: flex; gap: 10px; margin-top: 20px; align-items: center; flex-wrap: wrap; }
+.qnav .hint { font-size: 12.5px; color: var(--faint); margin-left: auto; }
+kbd { font: 600 11px Inter, sans-serif; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 5px; background: var(--surface); }
+.flag-btn.on { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.palette { margin-top: 18px; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; }
+.palette .lbl { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-bottom: 10px; display: flex; gap: 14px; flex-wrap: wrap; }
+.palette .lbl i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.pgrid { display: flex; flex-wrap: wrap; gap: 6px; }
+.pgrid button { width: 34px; height: 34px; border-radius: 9px; border: 1.5px solid var(--line); background: var(--surface-2); font-size: 13px; font-weight: 600; position: relative; }
+.pgrid button.ans { background: color-mix(in srgb, var(--c) 18%, var(--surface)); border-color: transparent; }
+.pgrid button.cur { border-color: var(--c); box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 30%, transparent); }
+.pgrid button.flg::after { content: ""; position: absolute; top: -3px; right: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--warn); border: 2px solid var(--surface); }
+
+/* Results */
+.res-top { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; background: var(--surface); border-radius: 22px; box-shadow: var(--shadow); padding: 28px; margin-bottom: 22px; }
+.ring { width: 150px; height: 150px; position: relative; }
+.ring svg { transform: rotate(-90deg); }
+.ring .lbl { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+.ring .lbl b { font-family: Fraunces, serif; font-size: 36px; display: block; line-height: 1; }
+.ring .lbl span { font-size: 12.5px; color: var(--muted); }
+.res-top h1 { font-size: 30px; margin-bottom: 6px; }
+.res-top p { color: var(--muted); margin: 0 0 16px; }
+.res-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.breakdown { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px 22px; margin-bottom: 22px; }
+.brow { display: grid; grid-template-columns: 210px 1fr 70px; gap: 14px; align-items: center; padding: 7px 0; font-size: 14.5px; }
+.brow .bar { height: 10px; background: var(--line); border-radius: 10px; overflow: hidden; }
+.brow .bar i { display: block; height: 100%; border-radius: 10px; }
+.brow .n { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.review-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+.rv { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow); margin-bottom: 10px; border-left: 5px solid var(--line); }
+.rv.ok { border-left-color: var(--good); }
+.rv.no { border-left-color: var(--bad); }
+.rv summary { list-style: none; cursor: pointer; padding: 14px 18px; display: flex; gap: 12px; align-items: center; }
+.rv summary::-webkit-details-marker { display: none; }
+.rv summary .q { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 14.5px; }
+.rv summary .num { font-weight: 700; width: 28px; }
+.rv .body { padding: 0 18px 18px; }
+.rv .body .stem { font-size: 17px; }
+.rv .choice { font-size: 15.5px; min-height: 46px; padding: 8px 12px; }
+.rv .exbox { margin-top: 12px; background: var(--surface-2); border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+.badge { font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+.badge.ok { background: var(--good-soft); color: var(--good); }
+.badge.no { background: var(--bad-soft); color: var(--bad); }
+.badge.skip { background: var(--warn-soft); color: var(--warn); }
+
+/* Progress / Tips / Essay */
+.page-head { margin-bottom: 20px; }
+.page-head h1 { font-size: 32px; }
+.page-head p { color: var(--muted); margin: 6px 0 0; }
+.panel { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; margin-bottom: 18px; }
+.panel h2 { font-size: 20px; margin-bottom: 14px; }
+.pgrid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 18px; }
+.empty { color: var(--faint); font-size: 14.5px; padding: 8px 0; }
+.hist { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.hist th { text-align: left; color: var(--faint); font-weight: 600; font-size: 12.5px; text-transform: uppercase; letter-spacing: .05em; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.hist td { padding: 9px 8px; border-bottom: 1px solid var(--line); }
+.words { display: flex; flex-wrap: wrap; gap: 8px; }
+.word { border: 1px solid var(--line); background: var(--surface-2); border-radius: 10px; padding: 6px 10px; font-size: 14px; }
+.word b { font-family: Fraunces, serif; letter-spacing: .03em; }
+.word span { color: var(--muted); }
+.fmt-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.fmt-table th, .fmt-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+.fmt-table th { color: var(--faint); font-size: 12.5px; text-transform: uppercase; letter-spacing: .05em; }
+.tips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.tips .panel { margin: 0; }
+.tips ul { margin: 0; padding-left: 20px; }
+.tips li { margin-bottom: 8px; font-size: 15px; }
+.tips h3 { font-size: 18px; margin-bottom: 10px; display: flex; gap: 10px; align-items: center; }
+.tips h3 .ic { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: #fff; font-size: 14px; background: var(--c); }
+.essay-grid { display: grid; grid-template-columns: 1fr 300px; gap: 18px; align-items: start; }
+.prompt { font-family: Fraunces, serif; font-size: 22px; line-height: 1.4; margin: 6px 0 14px; }
+textarea.essay { width: 100%; min-height: 380px; border: 1px solid var(--line); border-radius: 14px; padding: 18px; background: var(--surface-2); color: var(--ink); font: 17px/1.7 "Source Serif 4", Georgia, serif; resize: vertical; outline: none; }
+textarea.essay:focus { border-color: var(--c-essay); }
+.essay-meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; margin-top: 8px; }
+.check { list-style: none; padding: 0; margin: 0; }
+.check li { display: flex; gap: 10px; padding: 7px 0; font-size: 14.5px; border-bottom: 1px solid var(--line); }
+.check li:last-child { border: 0; }
+.check input { accent-color: var(--c-essay); width: 17px; height: 17px; margin-top: 3px; }
+.big-timer { font-family: Fraunces, serif; font-size: 42px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: center; margin: 6px 0 12px; }
+
+/* Modal & toast */
+.modal-bg { position: fixed; inset: 0; background: rgba(10,12,20,.45); display: grid; place-items: center; z-index: 50; padding: 16px; animation: fade .15s; }
+@keyframes fade { from { opacity: 0; } }
+.modal { background: var(--surface); border-radius: 20px; padding: 26px; max-width: 440px; width: 100%; box-shadow: var(--shadow-lg); animation: fadeUp .2s; }
+.modal h3 { font-size: 22px; margin-bottom: 8px; }
+.modal p { color: var(--muted); margin: 0 0 20px; }
+.modal .acts { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 12px 20px; border-radius: 12px; font-weight: 600; z-index: 60; box-shadow: var(--shadow-lg); animation: fadeUp .2s; }
+.confetti { position: fixed; top: -12px; width: 9px; height: 14px; z-index: 70; pointer-events: none; border-radius: 2px; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: .9; } }
+@media (prefers-reduced-motion: reduce) { .confetti { display: none; } * { animation-duration: .01ms !important; } }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .qwrap.split { grid-template-columns: 1fr; }
+  .passage { position: static; max-height: none; }
+  .essay-grid { grid-template-columns: 1fr; }
+  .tips { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .wrap { padding: 0 16px; }
+  header.top .wrap { height: auto; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+  .brand { font-size: 18px; } .lvl-pill { padding: 5px 10px; font-size: 13px; }
+  nav.tabs { order: 3; width: 100%; margin: 0; overflow-x: auto; }
+  nav.tabs button { padding: 7px 11px; font-size: 14px; }
+  .grid, .grid.small, .pgrid2 { grid-template-columns: 1fr; }
+  .levels { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat { padding: 12px; } .stat .v { font-size: 24px; }
+  .hero-card { padding: 22px; } .hero-card h1 { font-size: 27px; }
+  .name-input { font-size: 24px; width: 150px; }
+  .modes { grid-template-columns: 1fr; }
+  .qcard, .passage { padding: 20px 18px; }
+  .passage p .pn { display: none; }
+  .res-top { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .res-actions { justify-content: center; }
+  .brow { grid-template-columns: 1fr 70px; } .brow .bar { grid-column: 1 / -1; grid-row: 2; }
+  .stem .cap { font-size: 25px; }
+  .qnav .hint { display: none; }
+  .setup-head, .setup-body { padding-left: 18px; padding-right: 18px; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <button class="brand" data-act="go" data-v="home"><span class="logo">✦</span> ISEE Practice</button>
+    <nav class="tabs" id="tabs">
+      <button data-act="go" data-v="home">Practice</button>
+      <button data-act="go" data-v="progress">Progress</button>
+      <button data-act="go" data-v="essay">Essay</button>
+      <button data-act="go" data-v="tips">Test Guide</button>
+    </nav>
+    <div class="spacer"></div>
+    <button class="lvl-pill" data-act="level-menu" id="lvlPill"></button>
+    <button class="icon-btn" data-act="theme" id="themeBtn" title="Toggle light/dark" aria-label="Toggle light or dark theme">◐</button>
+  </div>
+</header>
+<main><div class="wrap" id="app"></div></main>
+
+<script>
+// ISEE Practice — hand-written question content (original items written in ISEE style).
+// Loaded by index.html. Levels: 1 = Lower, 2 = Middle, 3 = Upper.
+
+// ---------- Synonyms: WORD|correct|distractor|distractor|distractor ----------
+const SYN_RAW = {
+1: `ABUNDANT|plentiful|scarce|heavy|hidden
+BRISK|quick|lazy|bright|loud
+CAUTIOUS|careful|reckless|curious|tired
+DRENCH|soak|dry|squeeze|toss
+ENORMOUS|huge|tiny|noisy|ordinary
+FRAGILE|delicate|sturdy|valuable|smooth
+GLEAM|shine|shadow|grip|whisper
+HUMBLE|modest|proud|angry|clumsy
+IMITATE|copy|invent|ignore|praise
+JOVIAL|cheerful|gloomy|young|serious
+KEEN|eager|dull|kind|sleepy
+LOCATE|find|lose|build|move
+MEND|repair|break|lend|bend
+NIMBLE|agile|clumsy|tiny|quiet
+OBEY|follow|refuse|lead|forget
+PECULIAR|strange|normal|polite|sticky
+QUARREL|argument|agreement|question|puzzle
+RAPID|fast|slow|loud|shallow
+SHIVER|tremble|sweat|shout|stretch
+TIMID|shy|bold|tidy|tired
+URGENT|pressing|unimportant|delayed|gentle
+VACANT|empty|crowded|broken|private
+WEARY|tired|energetic|wary|worried
+YEARN|desire|refuse|grow|shout
+ZEAL|enthusiasm|boredom|anger|patience
+ANCIENT|very old|modern|enormous|valuable
+BOAST|brag|apologize|whisper|float
+CONCEAL|hide|reveal|destroy|collect
+DESCEND|go down|climb|disappear|decide
+EXHAUSTED|worn out|refreshed|excited|confused
+FEEBLE|weak|mighty|silly|bitter
+GENEROUS|giving|selfish|gentle|wealthy
+HAZARD|danger|safety|accident|guess
+IDLE|inactive|busy|foolish|empty
+JEER|mock|cheer|stare|leap
+LOFTY|high|low|loose|lonely
+MOIST|damp|dry|cold|sticky
+NOVICE|beginner|expert|author|neighbor
+ODOR|smell|sound|color|taste
+PLEAD|beg|refuse|argue|promise
+RELUCTANT|unwilling|eager|lucky|silent
+SCARCE|rare|common|frightening|sharp
+TRANQUIL|calm|noisy|clear|distant
+UNITE|join|divide|untie|invite
+VANISH|disappear|appear|polish|wander
+WRATH|anger|joy|wreck|fear
+ADORE|love|dislike|decorate|adopt
+BLUNT|dull|sharp|bright|bumpy
+CANDID|honest|sneaky|sweet|careful
+DISMAL|gloomy|cheerful|tiny|distant
+COURTEOUS|polite|rude|brave|curious
+DEPART|leave|arrive|divide|repair
+FLEXIBLE|bendable|stiff|fragile|flat
+GRASP|grip|release|grow|guess
+HASTY|hurried|slow|tasty|angry`,
+2: `ADVERSARY|opponent|ally|advisor|audience
+BENEVOLENT|kind|cruel|wealthy|lazy
+CANDOR|frankness|deceit|warmth|fear
+DILIGENT|hardworking|careless|clever|delighted
+ELATED|overjoyed|depressed|delayed|tall
+FEASIBLE|possible|unworkable|fearful|ridiculous
+GULLIBLE|easily fooled|suspicious|greedy|hungry
+HOSTILE|unfriendly|welcoming|hospitable|nervous
+IMPARTIAL|fair|biased|incomplete|impatient
+JEOPARDY|danger|security|contest|jealousy
+LETHARGIC|sluggish|lively|dangerous|logical
+MEAGER|scanty|plentiful|mean|eager
+NOTORIOUS|infamous|unknown|noticeable|honorable
+OBSOLETE|outdated|modern|obvious|absolute
+PERPLEX|confuse|clarify|annoy|complete
+PRUDENT|wise|foolish|proud|prompt
+RECIPROCATE|return|refuse|recite|reject
+SCRUTINIZE|examine|ignore|scribble|scramble
+TEDIOUS|boring|exciting|tidy|difficult
+UNANIMOUS|in complete agreement|divided|anonymous|unusual
+VERSATILE|adaptable|limited|talkative|valuable
+WARY|cautious|trusting|weary|angry
+ABRUPT|sudden|gradual|rough|abundant
+COMPEL|force|prevent|compete|praise
+DEPLETE|use up|refill|delete|defeat
+ECCENTRIC|odd|ordinary|central|electric
+FRUGAL|thrifty|wasteful|fruity|friendly
+HAUGHTY|arrogant|humble|naughty|heavy
+INEVITABLE|unavoidable|unlikely|invisible|invaluable
+LAMENT|mourn|celebrate|explain|lend
+MALICIOUS|spiteful|kindly|delicious|cautious
+NAIVE|innocent|experienced|native|nervous
+OMINOUS|threatening|promising|enormous|noisy
+PLACID|calm|agitated|plastic|plain
+RESILIENT|tough|fragile|reliable|silent
+SOMBER|gloomy|cheerful|sleepy|simple
+TENACIOUS|persistent|yielding|tender|tense
+VINDICTIVE|vengeful|forgiving|victorious|vivid
+ZEALOUS|passionate|indifferent|jealous|zany
+ALOOF|distant|friendly|alone|above
+BOISTEROUS|rowdy|quiet|bossy|boastful
+CONCISE|brief|wordy|careful|concerned
+DETER|discourage|encourage|delay|determine
+EMULATE|imitate|ignore|emerge|elevate
+FUTILE|useless|effective|fertile|brief
+INCESSANT|nonstop|occasional|innocent|intense
+LUCID|clear|confusing|lucky|loud
+MUNDANE|ordinary|extraordinary|muddy|monthly
+OBSTINATE|stubborn|flexible|obvious|absent
+PROFOUND|deep|shallow|proud|found
+AMIABLE|friendly|hostile|able|aimless
+CHRONIC|constant|rare|timely|colorful
+DISCREET|tactful|careless|separate|tiny
+IMPLORE|beg|command|explore|improve
+REFUTE|disprove|confirm|refuse|repeat`,
+3: `ACRIMONIOUS|bitter|harmonious|ceremonious|abundant
+BELLIGERENT|hostile|peaceful|beautiful|bellowing
+CAPRICIOUS|unpredictable|steady|capable|spacious
+DEARTH|scarcity|abundance|death|depth
+EPHEMERAL|fleeting|permanent|ethereal|imaginary
+FASTIDIOUS|meticulous|sloppy|fast|ferocious
+GREGARIOUS|sociable|reclusive|gracious|greedy
+HACKNEYED|overused|original|chopped|hurried
+IMPETUOUS|impulsive|cautious|impressive|important
+JUXTAPOSE|place side by side|separate|justify|confuse
+LACONIC|terse|talkative|lazy|ironic
+MAGNANIMOUS|generous|petty|enormous|magnetic
+NEFARIOUS|wicked|virtuous|nervous|numerous
+OBSEQUIOUS|overly obedient|defiant|obvious|odorous
+PRAGMATIC|practical|idealistic|dramatic|problematic
+QUERULOUS|complaining|content|questioning|curious
+RECALCITRANT|uncooperative|compliant|calculating|recent
+SAGACIOUS|wise|foolish|saggy|spacious
+TACITURN|reserved|chatty|tactful|tired
+UBIQUITOUS|everywhere|rare|unique|obvious
+VENERATE|revere|despise|ventilate|vary
+WANTON|reckless|restrained|wanting|lonely
+ZENITH|peak|bottom|center|zone
+AMELIORATE|improve|worsen|amaze|announce
+BOLSTER|support|undermine|boast|bother
+CIRCUMSPECT|cautious|rash|circular|suspicious
+DIFFIDENT|shy|confident|different|defiant
+ENIGMATIC|mysterious|obvious|energetic|emphatic
+FERVENT|passionate|apathetic|frozen|fragrant
+GARRULOUS|talkative|quiet|gruesome|grateful
+INDOLENT|lazy|industrious|indignant|insolent
+LUGUBRIOUS|mournful|cheerful|slippery|luxurious
+MITIGATE|lessen|intensify|migrate|imitate
+OBDURATE|stubborn|yielding|outdated|obvious
+PARSIMONIOUS|stingy|lavish|preachy|precise
+PROLIFIC|productive|barren|professional|polite
+RETICENT|reluctant to speak|outspoken|repentant|reliable
+SPURIOUS|false|genuine|furious|speedy
+TRUCULENT|aggressive|gentle|truthful|trustworthy
+VACILLATE|waver|decide|vaccinate|ventilate
+ZEALOT|fanatic|skeptic|beginner|athlete
+ABHOR|detest|adore|absorb|abandon
+CACOPHONY|harsh noise|harmony|phone call|crowd
+DISPARAGE|belittle|praise|despair|disperse
+EXACERBATE|worsen|relieve|exaggerate|examine
+INTREPID|fearless|timid|intricate|interior
+PAUCITY|shortage|surplus|pause|pity
+PERFUNCTORY|careless|thorough|perfect|functional
+RENOUNCE|give up|claim|announce|renew
+SUPERFLUOUS|unnecessary|essential|superior|fluent
+VERBOSE|wordy|concise|verbal|vertical
+ADROIT|skillful|clumsy|adult|polite
+OSTENTATIOUS|showy|modest|obvious|anxious
+ESOTERIC|obscure|common|external|exotic
+INNOCUOUS|harmless|dangerous|innocent|infectious`
+};
+
+// ---------- Sentence completion: [sentence, answer, d1, d2, d3, explanation] ----------
+const SC_RAW = {
+1: [
+["Because the trail was so ___, the hikers had to hold onto ropes as they climbed.","steep","flat","short","wide","Needing ropes to climb is a clue that the trail rose sharply — it was <b>steep</b>."],
+["Maria was so ___ after the long race that she fell asleep on the bus ride home.","exhausted","energetic","curious","cheerful","Falling asleep right after a long race shows she was very tired: <b>exhausted</b>."],
+["The library asks visitors to be ___ so that others can read without distraction.","quiet","loud","early","hungry","Reading “without distraction” requires visitors to be <b>quiet</b>."],
+["Unlike his brother, who loves to talk, Dev is quite ___ around new people.","shy","chatty","friendly","tall","“Unlike” signals a contrast with someone who loves to talk, so Dev must be <b>shy</b>."],
+["The ___ puppy chewed through two shoes, a pillow, and the leg of a chair in one afternoon.","mischievous","sleepy","obedient","tiny","A puppy that chews everything is causing trouble — it is <b>mischievous</b>."],
+["The weather forecast predicted rain, so Jamal ___ an umbrella before leaving.","packed","forgot","broke","sold","“So” shows a sensible result of the forecast: he <b>packed</b> an umbrella."],
+["Although the box looked heavy, it was actually quite ___.","light","large","full","strong","“Although” signals a contrast with “heavy,” so the box was <b>light</b>."],
+["The scientist was ___ about her results, checking them three times before sharing them.","careful","careless","sleepy","angry","Checking results three times shows she was <b>careful</b>."],
+["The old bridge was so ___ that the town closed it until it could be repaired.","unsafe","sturdy","beautiful","new","A bridge that must be closed and repaired is <b>unsafe</b>."],
+["After weeks without rain, the once-green lawn became dry and ___.","brown","lush","wet","crowded","Without rain, grass dries out and turns <b>brown</b>. “Lush” and “wet” are the opposite."],
+["Lena's explanation was so ___ that everyone in the class understood it right away.","clear","confusing","long","quiet","If everyone understood right away, the explanation was <b>clear</b>."],
+["The museum's most ___ painting is kept behind thick glass to protect it.","valuable","ordinary","recent","cheap","Something that needs special protection is <b>valuable</b>."],
+["Instead of rushing, the tortoise moved at a slow but ___ pace.","steady","frantic","sudden","careless","“Instead of rushing” and “slow but” point to a pace that never stops: <b>steady</b>."],
+["The guests were ___ by the magician's trick and asked him to perform it again.","amazed","bored","annoyed","confused","Asking to see a trick again means the guests loved it — they were <b>amazed</b>."],
+["Since the soup was too ___ to eat, Grandpa let it cool for a few minutes.","hot","cold","salty","thin","Letting the soup “cool” tells you it was too <b>hot</b>."],
+["The team's victory was ___; no one expected them to win against the champions.","surprising","predictable","boring","certain","If no one expected it, the win was <b>surprising</b>."],
+["Ravi was ___ to share his snack, offering half of it to every friend at the table.","willing","afraid","unable","forbidden","Offering food to every friend shows he was <b>willing</b> to share."],
+["The trail was so ___ with weeds and vines that the hikers could barely find it.","overgrown","cleared","paved","crowded","Weeds and vines covering a trail make it <b>overgrown</b>."],
+["Even though it was her first time on stage, Ana seemed ___ and did not miss a single line.","confident","nervous","forgetful","silent","“Even though” sets up a contrast with being new: she seemed <b>confident</b>."],
+["The class ___ the plant every day, recording its height in a notebook.","measured","ignored","painted","buried","Recording its height means they <b>measured</b> it."],
+["The fox was so ___ that it slipped past the farmer's traps without being caught.","clever","clumsy","noisy","sleepy","Avoiding every trap takes skill and smarts: the fox was <b>clever</b>."],
+["Because the instructions were written in tiny print, they were difficult to ___.","read","write","lose","fold","Tiny print makes words hard to <b>read</b>."]
+],
+2: [
+["The senator's speech was so ___ that even her critics admitted it was persuasive.","compelling","tedious","brief","hesitant","Even critics found it persuasive, so the speech was <b>compelling</b> (convincing)."],
+["Though the instructions seemed ___ at first, they became clear once Kim read them slowly.","confusing","obvious","simple","short","“Though … became clear” signals a contrast: at first they were <b>confusing</b>."],
+["The explorer's journal provides a ___ account of the voyage, recording every storm and sighting in careful detail.","meticulous","vague","careless","fictional","“Every storm … in careful detail” defines <b>meticulous</b> (extremely careful and precise)."],
+["Because the new policy was ___, students were unsure whether it applied to them.","ambiguous","explicit","popular","temporary","Being unsure what something means suggests it was <b>ambiguous</b> (unclear; open to more than one meaning)."],
+["The hikers rationed their water carefully, knowing that supplies were ___.","limited","endless","fresh","heavy","You ration (carefully divide) something when it is <b>limited</b>."],
+["Far from being ___, the professor welcomed questions and often stayed after class to help.","unapproachable","friendly","knowledgeable","punctual","“Far from being” means the opposite of what follows. Welcoming questions is the opposite of <b>unapproachable</b>."],
+["The critic ___ the film, calling it the most original movie of the year.","praised","dismissed","ignored","summarized","Calling it “the most original movie of the year” is high praise: the critic <b>praised</b> it."],
+["Marcus was ___ by the setback; he simply adjusted his plan and tried again.","undeterred","devastated","paralyzed","embarrassed","Adjusting and trying again shows he was not discouraged — <b>undeterred</b>."],
+["The ___ of the evidence convinced the jury, since every witness told the same story.","consistency","absence","weakness","confusion","Every witness telling the same story shows <b>consistency</b>."],
+["Although the city was once ___, it is now nearly ___ after most residents moved away.","bustling . . . deserted","quiet . . . empty","crowded . . . packed","famous . . . popular","“Although … once” signals a change. A city full of activity (<b>bustling</b>) became empty after people left (<b>deserted</b>)."],
+["The cat's ___ curiosity led it to investigate every box, bag, and cupboard in the house.","insatiable","limited","fearful","occasional","Investigating <i>every</i> box shows curiosity that can never be satisfied: <b>insatiable</b>."],
+["Scientists remain ___ about the claim, pointing out that it has not yet been tested.","skeptical","convinced","thrilled","careless","An untested claim makes careful scientists doubtful: <b>skeptical</b>."],
+["The coach was known for being ___, rarely praising players, so her compliment left the team ___.","stern . . . astonished","lenient . . . bored","harsh . . . unimpressed","generous . . . surprised","A coach who rarely praises is <b>stern</b>; an unexpected compliment would leave the team <b>astonished</b>."],
+["Rather than ___ the problem, the committee chose to ignore it and hope it would disappear.","address","overlook","postpone","celebrate","“Rather than” contrasts with “ignore.” The opposite of ignoring a problem is to <b>address</b> it (deal with it)."],
+["The ___ melody of the lullaby soon had the baby fast asleep.","soothing","jarring","frantic","harsh","A melody that puts a baby to sleep is calming: <b>soothing</b>."],
+["Despite his ___ appearance, the old dog could still run faster than any puppy in the park.","frail","athletic","energetic","youthful","“Despite” signals contrast with running fast, so he looked weak: <b>frail</b>."],
+["The journalist was praised for her ___ reporting, which presented all sides of the issue fairly.","balanced","biased","sensational","careless","Presenting all sides fairly is <b>balanced</b> reporting."],
+["The inventor's first designs were ___, but each failure taught her something, and her later models were ___.","flawed . . . successful","perfect . . . useless","brilliant . . . popular","simple . . . basic","The first designs failed (<b>flawed</b>), but learning from failure made later ones <b>successful</b>."],
+["Water is so ___ to life that no known organism can survive entirely without it.","essential","harmful","unrelated","optional","If nothing can survive without it, water is <b>essential</b>."],
+["The diplomat chose her words carefully, hoping to ___ the tension between the two nations.","ease","heighten","ignore","create","A careful diplomat wants to reduce tension: <b>ease</b> it."],
+["The once-___ river had shrunk to a ___ trickle by the end of the dry summer.","mighty . . . feeble","small . . . tiny","wild . . . rushing","calm . . . peaceful","“Once” and “shrunk” signal a change from strong (<b>mighty</b>) to weak (<b>feeble</b>)."],
+["Her ___ handwriting was so hard to read that the teacher asked her to type her essay.","illegible","elegant","neat","careful","Handwriting that is hard to read is <b>illegible</b>."]
+],
+3: [
+["The author's prose is notably ___; she can convey in a single sentence what others need a page to express.","economical","verbose","ornate","rambling","Saying a lot in few words is <b>economical</b> writing. “Verbose” and “rambling” are the opposite."],
+["Once considered ___, the theory gained acceptance as new evidence confirmed its predictions.","heretical","orthodox","proven","popular","“Once considered” sets up a contrast with “gained acceptance,” so it was once seen as going against accepted belief: <b>heretical</b>."],
+["The negotiator's ___ manner masked a(n) ___ determination to secure the best possible terms.","affable . . . steely","hostile . . . weak","nervous . . . timid","gruff . . . fierce","“Masked” means the outside hid something different. A friendly (<b>affable</b>) manner hid a hard, unbending (<b>steely</b>) determination."],
+["Because the historian relied on a single, ___ source, many scholars questioned her conclusions.","dubious","reputable","authoritative","comprehensive","Scholars would question conclusions built on an unreliable source: <b>dubious</b>."],
+["The CEO's apology seemed ___ to many observers, who noted that it came only after the scandal threatened profits.","insincere","heartfelt","spontaneous","timely","Apologizing only when profits were threatened suggests the apology was not genuine: <b>insincere</b>."],
+["Although he was ___ in private, the actor became animated and talkative the moment he stepped on stage.","reticent","garrulous","gregarious","outgoing","“Although” contrasts with “talkative,” so in private he was quiet and reserved: <b>reticent</b>."],
+["The drought had a(n) ___ effect on the region's farms, leaving fields barren for years.","devastating","negligible","beneficial","temporary","Fields left barren for years point to a <b>devastating</b> effect."],
+["Critics who expected the sequel to be ___ were pleasantly surprised by its ___ plot.","derivative . . . inventive","original . . . creative","dull . . . tedious","exciting . . . predictable","“Pleasantly surprised” means the expectation was negative and the result was positive: expected <b>derivative</b> (copied), got <b>inventive</b>."],
+["Her ___ attention to detail made her an ideal editor; not a single misplaced comma escaped her notice.","scrupulous","cursory","sporadic","indifferent","Catching every misplaced comma requires extremely careful, <b>scrupulous</b> attention."],
+["The committee's report was deliberately ___, avoiding any firm recommendations that might provoke controversy.","noncommittal","decisive","inflammatory","partisan","Avoiding firm recommendations is the definition of <b>noncommittal</b>."],
+["The ancient manuscript was so ___ that conservators handled it only with special tools.","brittle","durable","legible","recent","Needing special handling suggests it could easily crumble: <b>brittle</b>."],
+["While some praised the policy as ___, others condemned it as ___ and unfair.","progressive . . . discriminatory","harmful . . . unjust","fair . . . equitable","modest . . . minor","“While some praised … others condemned” requires a positive word then a negative word that fits “unfair”: <b>progressive</b> and <b>discriminatory</b>."],
+["The speaker's ___ remarks, intended to offend no one, ultimately failed to inspire anyone either.","innocuous","incendiary","provocative","memorable","Remarks meant to offend no one are harmless and bland: <b>innocuous</b>."],
+["Far from being ___, the scientist's findings were the result of years of painstaking research.","serendipitous","laborious","methodical","rigorous","“Far from being” signals the opposite of years of careful research — a lucky accident: <b>serendipitous</b>."],
+["The general's ___ strategy, which relied on surprise and speed, caught the opposing army off guard.","unorthodox","predictable","conventional","sluggish","A strategy that catches the enemy off guard is unusual: <b>unorthodox</b>."],
+["Years of ___ had left the once-grand mansion with peeling paint, broken windows, and a sagging roof.","neglect","renovation","prosperity","attention","Peeling paint and broken windows come from lack of care: <b>neglect</b>."],
+["Though the evidence was merely ___, it was enough to persuade the detective to look more closely at the suspect.","circumstantial","conclusive","irrefutable","overwhelming","“Merely” tells you the evidence was weak or indirect: <b>circumstantial</b>."],
+["The new mayor's ___ promises soon gave way to the hard realities of a limited budget.","grandiose","modest","realistic","cautious","Promises that collide with “hard realities” were overly ambitious: <b>grandiose</b>."],
+["The naturalist's writing is at once ___ and ___: scientifically precise yet full of wonder.","rigorous . . . lyrical","sloppy . . . dull","vague . . . poetic","careful . . . dry","The colon explains the blanks in order: precise = <b>rigorous</b>; full of wonder = <b>lyrical</b>."],
+["The professor ___ the student's argument point by point, leaving little of it intact.","dismantled","bolstered","echoed","praised","Leaving little of the argument intact means the professor took it apart: <b>dismantled</b>."],
+["Initially ___ about joining the debate team, Priya eventually became one of its most ___ members.","ambivalent . . . enthusiastic","eager . . . devoted","excited . . . reluctant","certain . . . confident","“Initially … eventually” signals a change from mixed feelings (<b>ambivalent</b>) to strong interest (<b>enthusiastic</b>)."],
+["The documentary's ___ portrayal of the town ignored its problems entirely, presenting only its charms.","idealized","balanced","critical","objective","Showing only the good parts is an <b>idealized</b> portrayal."]
+]
+};
+
+// ---------- Reading passages: q = [kind, question, correct, w1, w2, w3, explanation] ----------
+const PASSAGES = [
+{ id:'monarch', lv:1, title:'The Long Flight of the Monarch', kind:'prose', text:
+`Every autumn, millions of orange-and-black monarch butterflies begin one of the most remarkable journeys in the animal kingdom. Monarchs that spend the summer in the northern United States and Canada fly south as the days grow shorter and cooler. Some travel nearly 3,000 miles to reach forests high in the mountains of central Mexico.
+
+What makes this trip so surprising is that no single butterfly has ever made it before. The monarchs that fly south in the fall are the great-great-grandchildren of the ones that left Mexico the spring before. Somehow, without a guide, they find their way to the very same forests, sometimes even the same trees.
+
+Scientists are still studying how monarchs manage this. Many believe the butterflies use the position of the sun as a compass. Others think monarchs can also sense Earth's magnetic field, the invisible force that makes a compass needle point north.
+
+When they arrive in Mexico, the monarchs cluster together on fir trees by the thousands. So many butterflies gather that the branches sometimes bend under their weight. They rest there through the winter, and when spring comes, they begin the journey north again, laying eggs along the way so that a new generation can continue the trip.`,
+qs:[
+['Main idea','The passage is mainly about','how monarch butterflies make a long yearly migration','how to raise butterflies at home','why fir trees grow in Mexico','how a compass works','Every paragraph describes some part of the monarchs’ long journey south and back.'],
+['Detail','According to the passage, the monarchs that fly south in the fall','have never made the trip before','have made the trip many times','are guided by older butterflies','spend the summer in Mexico','Paragraph 2 says “no single butterfly has ever made it before.”'],
+['Vocabulary','In paragraph 4, the word “cluster” most nearly means','gather closely together','fly away quickly','hide underground','change color','The butterflies gather “by the thousands” so that branches bend — they crowd together.'],
+['Inference','What does the passage suggest about how monarchs find their way?','Scientists are not completely sure how they do it.','They follow roads and rivers.','Older butterflies teach younger ones.','They use maps made by scientists.','“Scientists are still studying” and “many believe … others think” show the answer is not yet known.'],
+['Purpose','Why does the author mention that branches “bend under their weight”?','to show how many butterflies gather in one place','to explain that fir trees are weak','to warn that the forests are in danger','to describe winter storms in Mexico','The detail emphasizes the huge number of butterflies clustering together.']
+]},
+{ id:'volcano', lv:1, title:'Fourth Time’s the Charm', kind:'prose', text:
+`Nora stared at the lump of gray clay on her desk. In three days, the science fair would begin, and her volcano still looked more like a lumpy potato than a mountain.
+
+“Maybe I should just give up,” she sighed.
+
+Her grandfather looked up from his newspaper. “When I was your age, I built a radio from a kit,” he said. “The first time I turned it on, nothing happened. The second time, it hummed. The third time, I heard music.” He smiled. “Things rarely work the first time.”
+
+Nora picked up the clay again. This time, she worked slowly, pressing the sides into a smooth slope and carving a deep opening at the top. She painted the mountain brown and added streaks of red near the crater.
+
+On the night before the fair, she poured baking soda into the opening and added a splash of vinegar mixed with red food coloring. Foamy “lava” bubbled up and spilled down the sides.
+
+Nora clapped her hands. “Grandpa, look!”
+
+He set down his newspaper and grinned. “Third time’s the charm?”
+
+“Actually,” Nora laughed, “it was the fourth.”`,
+qs:[
+['Character','At the beginning of the story, Nora feels','discouraged','excited','angry at her grandfather','proud of her work','She says “Maybe I should just give up” and sighs — she is discouraged.'],
+['Purpose','Why does Grandpa tell the story about the radio?','to show that things often take several tries to work','to show that radios are hard to buy','to change the subject','to explain how radios work','He ends with “Things rarely work the first time,” encouraging Nora to keep trying.'],
+['Character','Which word best describes Nora by the end of the story?','determined','lazy','frightened','bored','She keeps working until the volcano succeeds, showing determination.'],
+['Detail','What made the “lava” bubble up?','mixing baking soda and vinegar','painting red streaks on the clay','carving a deep opening','heating the clay','Paragraph 5: she poured in baking soda and added vinegar, and the foam bubbled up.'],
+['Inference','Nora’s last line suggests that','it took her even more tries than it took her grandfather','she did not listen to her grandfather','her volcano did not work','she won first prize at the fair','Grandpa needed three tries; Nora says hers took four.']
+]},
+{ id:'icepop', lv:1, title:'A Frozen Accident', kind:'prose', text:
+`Some of the world’s most popular inventions happened completely by accident. One of the tastiest may be the ice pop.
+
+According to a well-known story, on a chilly evening in 1905, an eleven-year-old boy named Frank Epperson was mixing a fruity drink on his porch in San Francisco. He used a wooden stick to stir powdered flavoring into a cup of water. Then he got distracted, went inside, and forgot all about his drink.
+
+That night, the temperature dropped below freezing. When Frank came outside the next morning, he found his drink frozen solid, with the stick standing straight up in the middle. He pulled on the stick, and out came a frozen treat.
+
+Frank shared his discovery with friends, who loved it. Years later, as an adult, he began selling the treats and applied for a patent, a government document that protects an inventor’s idea. He first called them “Epsicles,” but his children kept calling them “Pop’s ’sicles.” That name stuck.
+
+Today, people around the world enjoy ice pops on hot summer days, all thanks to a forgotten cup on a cold porch.`,
+qs:[
+['Purpose','The main purpose of this passage is to','tell how a popular treat was invented by accident','explain how to make ice pops at home','persuade readers to become inventors','describe the weather in San Francisco','The passage tells the story of the ice pop’s accidental invention.'],
+['Detail','Why did Frank’s drink freeze?','The temperature dropped below freezing overnight.','He put it in the freezer.','He added ice to it.','It was left out on a summer day.','Paragraph 3: “That night, the temperature dropped below freezing.”'],
+['Vocabulary','As used in the passage, a “patent” is','a document that protects an inventor’s idea','a type of frozen treat','a wooden stirring stick','a store that sells inventions','The passage defines it right after the word: “a government document that protects an inventor’s idea.”'],
+['Detail','Where did the name for the treat come from?','his children’s nickname for the treats','his friends at school','the city of San Francisco','a newspaper contest','His children called them “Pop’s ’sicles,” and “that name stuck.”'],
+['Inference','Which word best describes how the ice pop was invented?','unplanned','carefully planned','expensive','dangerous','Frank forgot his drink outside — the invention was not planned.']
+]},
+{ id:'octopus', lv:1, title:'Clever Creatures of the Sea', kind:'prose', text:
+`If you were asked to name a clever animal, you might think of a dog, a dolphin, or a chimpanzee. You probably would not think of an octopus. Yet scientists have found that octopuses are some of the smartest animals without a backbone.
+
+An octopus has a large brain for its size, but that is not all. Most of its nerve cells are actually in its eight arms. This means each arm can, in a way, “think” for itself. An arm can feel, taste, and grab things even while the octopus is busy doing something else.
+
+Octopuses have shown their intelligence in many ways. In aquariums, some have learned to open jars to reach the food inside. Others have escaped from their tanks by squeezing through tiny gaps, since their bodies have no bones. A few have even been seen carrying coconut shells along the ocean floor and later using them as shelters.
+
+Octopuses are also masters of disguise. Special cells in their skin allow them to change color and texture in less than a second, helping them blend in with rocks, sand, or coral. For an animal with so many enemies, being clever is a matter of survival.`,
+qs:[
+['Main idea','Which sentence best states the main idea of the passage?','Octopuses are surprisingly intelligent animals.','Octopuses are dangerous to people.','Dolphins are smarter than octopuses.','Octopuses should live in aquariums.','The passage gives many examples of octopus intelligence.'],
+['Detail','According to the passage, where are most of an octopus’s nerve cells?','in its arms','in its brain','in its skin','in its eyes','Paragraph 2: “Most of its nerve cells are actually in its eight arms.”'],
+['Inference','The example of the coconut shells shows that octopuses can','use objects as tools','eat coconuts','swim very fast','change color','Carrying shells to use later as shelters is using an object as a tool.'],
+['Detail','Why can octopuses squeeze through tiny gaps?','Their bodies have no bones.','They are very small.','They can change color.','They have eight arms.','Paragraph 3: they squeeze through gaps “since their bodies have no bones.”'],
+['Inference','The last sentence of the passage suggests that','intelligence helps octopuses stay alive','octopuses have no enemies','octopuses enjoy hiding','octopuses are friendly to divers','“Being clever is a matter of survival” means their smarts help them survive.']
+]},
+{ id:'bees', lv:2, title:'The Language of the Hive', kind:'prose', text:
+`In the 1940s, the Austrian scientist Karl von Frisch noticed something puzzling. When a honeybee discovered a rich patch of flowers, other bees from its hive would soon arrive at the very same spot, even though the first bee had flown back to the hive alone. How did the others know where to go?
+
+After years of careful observation, von Frisch proposed a remarkable answer: the bees were dancing. A forager returning to the hive would perform a pattern on the honeycomb known as the “waggle dance.” The bee runs in a straight line while shaking its body from side to side, then circles back and repeats the run, tracing a shape like a figure eight.
+
+Von Frisch discovered that the dance contains a surprising amount of information. The angle of the straight run, compared with straight up on the vertical comb, shows the direction of the flowers relative to the sun. The length of the waggle run indicates distance: the longer the bee waggles, the farther away the food lies.
+
+Many scientists were skeptical at first. It seemed impossible that an insect could communicate something so abstract. But later experiments confirmed von Frisch’s findings, and in 1973 he shared the Nobel Prize for his work on animal behavior. Today, the waggle dance is considered one of the most sophisticated examples of communication in the animal world.`,
+qs:[
+['Purpose','The primary purpose of the passage is to','explain how honeybees communicate the location of food','argue that bees are smarter than other insects','describe Karl von Frisch’s childhood','explain why bees pollinate flowers','The passage centers on how the waggle dance tells other bees where food is.'],
+['Detail','According to the passage, the length of the waggle run tells other bees','how far away the food is','which direction to fly','how many flowers there are','how many bees are needed','Paragraph 3: “The length of the waggle run indicates distance.”'],
+['Vocabulary','As used in paragraph 4, “skeptical” most nearly means','doubtful','amazed','angry','uninterested','Scientists thought it “seemed impossible,” so they doubted it.'],
+['Inference','It can be inferred that the direction shown by the dance depends partly on','the position of the sun','the color of the flowers','the size of the hive','the age of the bee','The angle shows the flowers’ direction “relative to the sun.”'],
+['Structure','The final paragraph mainly serves to','describe how von Frisch’s ideas were eventually accepted','introduce a new theory about bees','criticize other scientists','explain how bees build honeycomb','It moves from early doubt to confirmation and a Nobel Prize.'],
+['Detail','Which question is NOT answered by the passage?','How do bees produce honey?','What shape does the waggle dance trace?','What does the length of the waggle run indicate?','When did von Frisch receive the Nobel Prize?','The passage never explains how honey is made; the other three are answered directly.']
+]},
+{ id:'chess', lv:2, title:'One Move', kind:'prose', text:
+`Theo had played chess against his sister in their kitchen a thousand times, but the tournament hall felt like another planet. Rows of tables stretched across the gymnasium, and the only sounds were the soft tap of pieces and the click of chess clocks.
+
+His first opponent was a tall girl with a braid who barely looked up when they shook hands. Theo’s palms were damp. He moved his pawn forward and pressed his clock, then immediately wished he had chosen a different move.
+
+For twenty minutes the game went back and forth. Then, almost without thinking, Theo noticed that his opponent’s queen had wandered too far from home. His heart pounded. If he moved his knight just so, he could attack her queen and king at the same time.
+
+He hesitated. In the kitchen, his sister would have spotted the trap in an instant and laughed at him for trying. But this was not the kitchen. Theo took a breath and slid the knight into place.
+
+The girl stared at the board for a long moment. Then, for the first time, she looked up at him and nodded, as if to say, Well played.
+
+Theo lost his next two games that afternoon. Riding home, though, he didn’t think about them at all. He kept replaying one move, one nod, over and over in his mind.`,
+qs:[
+['Setting','At the start of the story, the tournament hall seems to Theo','unfamiliar and intimidating','noisy and chaotic','boring and dull','just like his kitchen at home','It “felt like another planet” — strange and a bit overwhelming. (It was quiet, not noisy.)'],
+['Inference','The detail that “Theo’s palms were damp” suggests that he was','nervous','tired','careless','angry','Sweaty palms are a common sign of nervousness.'],
+['Inference','Why does Theo hesitate before moving his knight?','He remembers that his sister would have seen through such a trap.','He is not sure the rules allow the move.','He wants the game to end in a draw.','He is waiting for his opponent to leave.','Paragraph 4 explains he thinks of how his sister would have spotted and laughed at the trap.'],
+['Inference','The opponent’s nod most likely shows','respect for Theo’s clever move','that she was bored','that she wanted a draw','that she was saying goodbye','The narrator interprets it “as if to say, Well played.”'],
+['Theme','The final paragraph suggests that','one proud moment mattered more to Theo than his losses','Theo was upset about losing two games','Theo plans to quit chess','Theo wants to play his sister again right away','He doesn’t think about the losses — only “one move, one nod.”'],
+['Vocabulary','The word “wandered” in paragraph 3 suggests that the queen','had moved into an unprotected position','had been captured','was lost on the board','was the strongest piece','“Wandered too far from home” means it had moved out where it could be attacked.']
+]},
+{ id:'molasses', lv:2, title:'A Sticky Disaster', kind:'prose', text:
+`On January 15, 1919, residents of Boston’s North End heard a sound like rumbling thunder. Seconds later, a wave of dark, sticky liquid roared through the streets. A giant storage tank holding more than two million gallons of molasses had burst.
+
+Molasses is a thick syrup made during sugar refining, and at the time it was used to produce industrial alcohol. The tank that held it stood fifty feet tall. When its steel walls split apart, the molasses poured out in a wave estimated at up to twenty-five feet high, moving at roughly thirty-five miles per hour. It knocked buildings off their foundations, bent the steel supports of an elevated railway, and swept up wagons, horses, and people.
+
+Twenty-one people lost their lives, and about 150 were injured. Rescuers struggled through waist-deep syrup that, as it cooled in the winter air, grew even thicker. The cleanup took weeks, and residents claimed that on hot summer days the neighborhood smelled sweet for decades afterward.
+
+Investigators later found that the tank had been poorly built and never properly tested. Its walls were too thin, and it had leaked from the start; the company had reportedly painted it brown to hide the leaks. A lengthy court case followed, and the company was ordered to pay damages. The disaster helped lead to stricter rules requiring engineers to check and approve the plans for large construction projects.`,
+qs:[
+['Main idea','Which title best fits the passage?','The Boston Molasses Flood and Its Lessons','How Sugar Is Refined','The History of Boston’s Railways','Why Molasses Smells Sweet','The passage describes the flood, its causes, and the rules it inspired.'],
+['Detail','According to the passage, rescue efforts were made harder because','the molasses grew thicker as it cooled','the flood happened at night','the railway blocked the streets','no one knew where the tank was','Paragraph 3: the syrup “as it cooled in the winter air, grew even thicker.”'],
+['Evidence','Which detail best supports the idea that the flood was extremely powerful?','It bent the steel supports of an elevated railway.','The neighborhood smelled sweet for decades.','Molasses was used to make alcohol.','A court case followed the disaster.','Bending steel shows tremendous force.'],
+['Inference','The company most likely painted the tank brown in order to','hide evidence of its leaks','match nearby buildings','protect the tank from rust','advertise its product','The passage says the tank was painted “to hide the leaks.”'],
+['Vocabulary','In the last paragraph, “damages” most nearly means','money paid to make up for harm','broken pieces of the tank','injuries to rescuers','repairs to the railway','A court orders a company to “pay damages” — money for the harm it caused.'],
+['Tone','The author’s tone is best described as','informative','humorous','angry','nostalgic','The author presents facts and explanations in a neutral way.']
+]},
+{ id:'maple', lv:2, title:'The Old Maple', kind:'poem', text:
+`For eighty autumns it has stood
+beside the crooked garden gate,
+a giant made of patient wood
+that learned, long since, the art to wait.
+
+It does not mind the winter’s bite,
+the empty arms, the frozen ground;
+it keeps its secrets out of sight
+and holds them without any sound.
+
+Then April comes with gentle rain,
+and every twig begins to swell,
+and green returns to it again
+as if it had a tale to tell.
+
+I’ve watched it lose and watched it grow,
+and this, at least, I’ve come to know:
+the things that bend but do not break
+are stronger for the storms they take.`,
+qs:[
+['Theme','Which best states the main theme of the poem?','Enduring hardship can lead to renewal and strength.','Old trees should be protected by law.','Winter is the most beautiful season.','Every garden needs a gate.','The tree survives winter, returns in spring, and the last lines say surviving storms makes things stronger.'],
+['Figurative language','In stanza 2, “the empty arms” refers to','the tree’s bare branches in winter','the speaker’s loneliness','the broken garden gate','an empty garden','The tree’s branches are compared to arms; in winter they have no leaves.'],
+['Inference','The tree is described as “patient” because it','waits through the winter for spring','is planted beside a gate','never loses its leaves','is the tallest tree in town','It “learned … the art to wait” and endures winter until April.'],
+['Structure','What happens in stanza 3?','The tree comes back to life in spring.','The tree is cut down.','The speaker plants a new tree.','A storm knocks the tree over.','April rain makes twigs swell and green return.'],
+['Theme','The final two lines suggest that','overcoming difficulty can make one stronger','storms always destroy trees','bending is a sign of weakness','trees should not be planted where storms happen','Things that “bend but do not break are stronger for the storms they take.”'],
+['Figurative language','The phrase “a giant made of patient wood” is an example of','metaphor','simile','onomatopoeia','alliteration','The tree is called a giant directly, without “like” or “as” — that is a metaphor.']
+]},
+{ id:'time', lv:3, title:'The Day of Two Noons', kind:'prose', text:
+`Before 1883, Americans did not agree on what time it was. Each town set its clocks by the sun, declaring noon to be the moment when the sun stood highest overhead. Because the sun reaches that point at different moments in different places, noon in Boston arrived roughly twelve minutes before noon in New York. Across the country, there were hundreds of local times.
+
+For most of history, this patchwork caused few problems; a traveler on horseback could hardly notice a few minutes’ difference between neighboring towns. The railroads changed that. A train could cover in hours a distance that once took days, and each railroad company kept its own schedule according to the time in its home city. Stations sometimes displayed several clocks, each showing a different “official” time. Missed connections were common, and, more alarmingly, so were scheduling errors that put two trains on the same track.
+
+The solution came not from the government but from the railroads themselves. On November 18, 1883, a day later nicknamed “the day of two noons,” railroads across the United States and Canada adopted a system of standard time zones. Clocks in each zone were set to the same time, and neighboring zones differed by exactly one hour.
+
+The change was not universally welcomed. Some critics objected that the railroads had no right to alter “God’s time,” and certain cities stubbornly kept their local time for years. Yet the convenience of the new system proved difficult to resist. Congress did not officially adopt standard time until 1918, by which point most Americans had long since organized their lives around it. The episode illustrates how technology can reshape not only how people live, but even how they perceive something as seemingly fixed as time itself.`,
+qs:[
+['Purpose','The primary purpose of the passage is to','explain how and why standard time zones were adopted','argue that railroads had too much power','describe how sundials measure time','compare American and Canadian railroads','The passage explains the problem of local time and how railroads solved it with time zones.'],
+['Detail','According to the passage, before 1883 each town’s local time was based on','the position of the sun','the railroad schedule','a decree from Congress','its distance from the capital','Towns declared noon “when the sun stood highest overhead.”'],
+['Purpose','The author mentions “a traveler on horseback” in order to','show why differences in local time once mattered little','suggest that horses were more reliable than trains','explain why towns chose the same time','describe the dangers of early travel','Slow travelers could hardly notice a few minutes’ difference, so the patchwork caused few problems.'],
+['Vocabulary','As used in paragraph 2, “patchwork” most nearly means','a collection of mismatched parts','a repaired piece of clothing','a carefully designed plan','a method of farming','Hundreds of different local times formed a jumble of mismatched pieces.'],
+['Inference','The critics who objected to changing “God’s time” most likely believed that','time based on the sun was natural and should not be changed by businesses','railroads should be run by churches','time zones should be two hours apart','clocks were unnecessary','Calling solar time “God’s time” implies it was natural and that railroads had “no right to alter” it.'],
+['Structure','Which best describes the organization of the passage?','A problem is described, followed by its solution and people’s reaction to it.','A person’s life is told in order from birth to death.','Two scientific theories are compared and contrasted.','An argument is presented and then completely rejected.','Paragraphs 1–2 give the problem, 3 the solution, and 4 the reaction.'],
+['Inference','The final sentence suggests that','technology can change how people understand even basic ideas','time is a fixed and unchangeable thing','Congress usually acts quickly','railroads are no longer important','The author says technology reshapes “how they perceive something as seemingly fixed as time itself.”']
+]},
+{ id:'letter', lv:3, title:'The Letter', kind:'prose', text:
+`The letter arrived on a Tuesday, which my grandmother would have considered a bad omen; she distrusted Tuesdays the way other people distrust black cats. It was addressed to her in a looping, old-fashioned hand, though she had been gone nearly a year.
+
+My mother turned it over twice before setting it on the kitchen table, where it remained, unopened, through dinner. None of us mentioned it. We passed the potatoes and discussed the weather and my brother’s soccer practice, and all the while the envelope sat between the salt and pepper like an uninvited guest who had arrived early and refused to leave.
+
+It was nearly midnight when I came downstairs for a glass of water and found my mother at the table, the envelope open, a single sheet of paper in her hands. She did not look up. “It’s from a woman named Ilse,” she said. “In Hamburg. She says they were girls together, before the war.”
+
+I sat down across from her. I had always imagined my grandmother’s life beginning on the day she stepped off the ship in New York, as though everything before had been a blank page. She never spoke of it, and we had learned, as children learn such things, not to ask.
+
+“She wants to know,” my mother said softly, “whether Greta ever forgave her.”
+
+Outside, a car passed, its headlights sweeping across the ceiling and then vanishing. My mother folded the letter along its creases, carefully, as if it might break.`,
+qs:[
+['Figurative language','The comparison of the envelope to “an uninvited guest” suggests that the family','felt uneasy about the letter but avoided discussing it','had been expecting the letter for a long time','received the letter from a visitor','thought the letter was unusually large','Like an awkward guest, the letter made everyone uncomfortable, yet “none of us mentioned it.”'],
+['Inference','It can be inferred that “Greta” is','the narrator’s grandmother','the narrator’s mother','Ilse’s sister','the narrator','The letter was addressed to the grandmother, and Ilse asks whether Greta forgave her — Greta is the grandmother.'],
+['Inference','The narrator’s statement that the grandmother’s life seemed to begin “on the day she stepped off the ship” suggests that the narrator','knew very little about the grandmother’s early life','had once visited Hamburg','did not like the grandmother','was born on a ship','Her earlier life was “a blank page” she never spoke about.'],
+['Purpose','The detail about the grandmother distrusting Tuesdays primarily serves to','reveal a personal quirk while hinting that the letter may bring unsettling news','prove that the letter contains bad news','explain why the mother would not open the letter','show that the whole family was superstitious','It characterizes the grandmother and creates a slight sense of foreboding without proving anything.'],
+['Inference','The mother folding the letter “as if it might break” suggests that she','regards the letter and its contents as delicate and important','intends to throw the letter away','is angry with Ilse','wants to hide the letter from the narrator','Her careful handling shows how fragile and significant the letter feels.'],
+['Tone','The mood of the passage is best described as','quiet and reflective','joyful and celebratory','tense and violent','light and humorous','Late-night conversation, softly spoken words, and unanswered questions create a quiet, reflective mood.']
+]},
+{ id:'heat', lv:3, title:'Islands of Heat', kind:'prose', text:
+`On a summer evening, the center of a large city can be several degrees warmer than the surrounding countryside, and sometimes more than ten degrees Fahrenheit warmer. This phenomenon, known as the urban heat island effect, results largely from the materials and design of cities themselves.
+
+Dark surfaces such as asphalt roads and tar roofs absorb a great deal of sunlight and release it slowly as heat, often long after sunset. Tall buildings compound the problem by trapping warm air and blocking breezes that might otherwise carry it away. Meanwhile, cities typically have far fewer trees and plants than rural areas. Vegetation cools its surroundings both by providing shade and through evapotranspiration, the process by which plants release water vapor that absorbs heat as it evaporates. Finally, the heat generated by cars, air conditioners, and factories adds to the warmth.
+
+The consequences extend beyond discomfort. Higher temperatures increase demand for air conditioning, which raises energy costs and, in many places, air pollution from power plants. More seriously, extreme heat poses a genuine danger to human health, particularly for older adults and people without access to cooling.
+
+Fortunately, the problem is not beyond remedy. Some cities have begun painting rooftops white or light gray to reflect sunlight rather than absorb it. Others are planting trees along streets and installing “green roofs” covered with soil and vegetation. Though no single strategy can eliminate the heat island effect, researchers have found that these measures, taken together, can lower temperatures noticeably, a reminder that the same human choices that created the problem can also help solve it.`,
+qs:[
+['Main idea','Which best expresses the main idea of the passage?','The design and materials of cities make them warmer, but steps can be taken to reduce the effect.','Cities are too hot and should be abandoned.','Air conditioning is the only cause of urban heat.','The countryside is becoming warmer than cities.','The passage explains causes and effects, then describes remedies.'],
+['Detail','According to the passage, evapotranspiration cools the air because','plants release water vapor that absorbs heat as it evaporates','leaves reflect sunlight back into space','trees block warm breezes','soil traps heat underground','The passage defines it as plants releasing water vapor “that absorbs heat as it evaporates.”'],
+['Vocabulary','As used in paragraph 2, “compound” most nearly means','make worse','create','solve','measure','Tall buildings add to the problem by trapping air — they make it worse.'],
+['Application','Which action would the author most likely support?','a program to plant trees along city streets','replacing a park with a parking lot','painting rooftops black','removing grass from school yards','The author praises planting trees as a remedy.'],
+['Structure','The third paragraph mainly','describes harmful effects of urban heat islands','proposes solutions to urban heat','defines evapotranspiration','compares cities to rural areas','It discusses energy costs, pollution, and health dangers — the consequences.'],
+['Tone','The tone of the final paragraph is best described as','cautiously optimistic','hopeless','indifferent','sarcastic','“Fortunately … not beyond remedy,” but “no single strategy can eliminate” the effect: hopeful yet realistic.']
+]},
+{ id:'boredom', lv:3, title:'In Defense of Boredom', kind:'prose', text:
+`Few experiences are as universally disliked as boredom. We go to great lengths to avoid it, filling every idle moment, such as a wait in line or a ride on the bus, with the glow of a phone screen. Yet a growing body of research suggests that boredom, far from being a mere waste of time, may serve a valuable purpose.
+
+Psychologists who study boredom describe it as a signal, much like hunger or pain. Just as hunger prompts us to seek food, boredom prompts us to seek something more meaningful or stimulating than what we are currently doing. In this sense, boredom is not the problem; it is an alarm alerting us to one.
+
+Some studies have also linked boredom to creativity. In one well-known experiment, participants who first completed a deliberately tedious task, copying numbers from a phone book, later generated more inventive ideas on a creative test than participants who had skipped the dull task. The researchers speculated that boredom encouraged the mind to wander, and that daydreaming allowed participants to make unexpected connections.
+
+None of this means we should seek out boredom for its own sake, or that every dull moment is secretly productive. But it does suggest that our habit of eliminating boredom instantly may come at a cost. When we reach for a screen at the first hint of restlessness, we may silence the very signal that would have pushed us toward something new. Perhaps, the next time we find ourselves waiting with nothing to do, we might resist the urge to fill the silence and see where our thoughts lead.`,
+qs:[
+['Main idea','The author’s main argument is that','boredom may have benefits, so we should not always rush to eliminate it','boredom is harmful and should be avoided','phones should be banned in public places','creativity comes only from boredom','The author argues boredom “may serve a valuable purpose” and that eliminating it instantly “may come at a cost.”'],
+['Purpose','The author compares boredom to hunger in order to','suggest that boredom signals a need for change','show that boredom is physically painful','recommend eating when bored','argue that boredom and hunger have the same causes','Like hunger prompting us to find food, boredom prompts us to seek something more meaningful.'],
+['Detail','In the experiment described, participants who completed the tedious task','produced more inventive ideas','performed worse on the creative test','quit before the test began','could not remember the phone numbers','They “generated more inventive ideas on a creative test.”'],
+['Structure','The first sentence of the final paragraph (“None of this means…”) serves to','limit the argument by acknowledging what it does not claim','contradict the research described earlier','introduce a new experiment','summarize the history of boredom research','The author qualifies the claim, admitting boredom shouldn’t be sought for its own sake.'],
+['Vocabulary','As used in paragraph 3, “speculated” most nearly means','suggested as a possible explanation','proved beyond doubt','strongly denied','carefully measured','The researchers offered a likely explanation, not a proven fact.'],
+['Inference','The author would most likely agree that','letting the mind wander can sometimes be worthwhile','people should never use phones','boredom should be sought out as often as possible','creative people are never bored','The author encourages resisting the urge to fill silence “and see where our thoughts lead,” but explicitly says not to seek boredom for its own sake.']
+]}
+];
+
+// ---------- Essay prompts ----------
+const ESSAYS = {
+1: ['If you could spend a day as any animal, which would you choose and why?',
+    'Describe a time when you learned something new outside of school.',
+    'What is one thing you would change about your town or neighborhood? Explain why.',
+    'Write about a person who has helped you. How did they help, and why did it matter?',
+    'If you could invent something to make everyday life easier, what would it be?',
+    'Describe your favorite place and explain what makes it special to you.',
+    'What is the best gift you have ever given someone? Why was it meaningful?'],
+2: ['Describe a challenge you have faced and what you learned from it.',
+    'Should every student be required to learn a musical instrument? Explain your opinion.',
+    'Write about a book, movie, or event that changed the way you think about something.',
+    'What does it mean to be a good friend? Use specific examples.',
+    'If you could have a conversation with any historical figure, who would it be and what would you ask?',
+    'Describe a goal you have for the next five years and how you plan to reach it.',
+    'What is one tradition in your family or community that you think is important? Why?'],
+3: ['Some people believe failure is a better teacher than success. Do you agree? Support your view.',
+    'Describe an issue in your community that you care about and propose a solution.',
+    'Is it more important to be well-liked or to be respected? Explain your reasoning.',
+    'Discuss a time when you changed your mind about something important.',
+    'Should schools replace letter grades with written feedback? Argue your position.',
+    'What quality do you think is most important in a leader, and why?',
+    'Describe an activity that has shaped who you are. What has it taught you?']
+};
+
+</script>
+<script>
+// ISEE Practice — procedural math question generators.
+// Each generator returns {stem, choices[4], answer, explain, fig?}. Levels: 1 Lower, 2 Middle, 3 Upper.
+
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const lcm = (a, b) => a / gcd(a, b) * b;
+const rnd = (x, p = 6) => Math.round(x * 10 ** p) / 10 ** p;
+const rnd2 = x => Math.round(x * 100) / 100;
+
+function num(x) {
+  if (typeof x !== 'number') return x;
+  const s = Math.abs(rnd(x, 4)).toLocaleString('en-US', { maximumFractionDigits: 4 });
+  return x < 0 && s !== '0' ? '−' + s : s;
+}
+const money = x => (x < 0 ? '−' : '') + '$' + Math.abs(rnd2(x)).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const dollars = x => Number.isInteger(rnd(x)) ? '$' + num(x) : money(x);
+function fmtTime(t) {
+  t = ((t % 1440) + 1440) % 1440;
+  let h = Math.floor(t / 60); const m = t % 60; const ap = h < 12 ? 'a.m.' : 'p.m.';
+  h = h % 12 || 12; return `${h}:${String(m).padStart(2, '0')} ${ap}`;
+}
+const X = '<i>x</i>';
+const fh = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+function fr(n, d, mixed = false) {
+  if (d < 0) { n = -n; d = -d; }
+  const g = gcd(n, d) || 1; n /= g; d /= g;
+  if (d === 1) return num(n);
+  const sign = n < 0 ? '−' : ''; n = Math.abs(n);
+  if (mixed && n > d) return `${sign}${Math.floor(n / d)}&#8202;${fh(n % d, d)}`;
+  return sign + fh(n, d);
+}
+const F = (n, d, mixed) => ({ s: fr(n, d, mixed), v: n / d });
+// linear expression a·v + b
+function lin(a, b, v = X) {
+  let s = a === 0 ? '' : a === 1 ? v : a === -1 ? '−' + v : num(a) + v;
+  if (b) s = s ? s + (b > 0 ? ' + ' + num(b) : ' − ' + num(-b)) : num(b);
+  return s || '0';
+}
+// a·x² + b·x + c
+function poly(a, b, c, v = X) {
+  let s = a === 1 ? `${v}<sup>2</sup>` : a === -1 ? `−${v}<sup>2</sup>` : `${num(a)}${v}<sup>2</sup>`;
+  if (b) s += (b > 0 ? ' + ' : ' − ') + (Math.abs(b) === 1 ? '' : Math.abs(b)) + v;
+  if (c) s += (c > 0 ? ' + ' : ' − ') + Math.abs(c);
+  return s;
+}
+const paren = x => x < 0 ? `(${num(x)})` : num(x);
+
+const NAMES = ['Maya', 'Leo', 'Priya', 'Sam', 'Ava', 'Jonah', 'Elena', 'Kai', 'Zoe', 'Omar', 'Lily', 'Noah', 'Isla', 'Mateo', 'Grace', 'Ravi', 'Hana', 'Felix'];
+const nm = () => pick(NAMES);
+const two = () => { const a = nm(); let b; do b = nm(); while (b === a); return [a, b]; };
+
+// Build a multiple-choice question. Items may be numbers (formatted by fmt), strings, or {s, v}.
+function mk({ stem, ans, wrong = [], ex, fmt, step, neg, sort = true, fig, intOnly }) {
+  const toOpt = x => (typeof x === 'number') ? { s: fmt ? fmt(x) : num(x), v: x } : (typeof x === 'object' ? x : { s: String(x) });
+  const c = toOpt(ans); const list = [c]; const seen = new Set([c.s]);
+  const add = o => { if (list.length < 4 && !seen.has(o.s)) { seen.add(o.s); list.push(o); } };
+  for (const w of wrong) {
+    if (w == null) continue;
+    if (typeof w === 'number' && (!isFinite(w) || (intOnly && !Number.isInteger(rnd(w))) || (w < 0 && ans >= 0 && !neg))) continue;
+    add(toOpt(typeof w === 'number' ? rnd(w) : w));
+  }
+  if (list.length < 4 && typeof ans === 'number') {
+    const st = step || (Number.isInteger(ans) ? Math.max(1, Math.round(Math.abs(ans) / 8)) : 10 ** Math.floor(Math.log10(Math.abs(ans) || 1)) / 2);
+    for (let k = 1; k < 80 && list.length < 4; k++) {
+      for (const v of [ans + k * st, ans - k * st]) {
+        if (v < 0 && ans >= 0 && !neg) continue;
+        add(toOpt(rnd(v)));
+      }
+    }
+  }
+  let opts = list;
+  if (sort && opts.every(o => typeof o.v === 'number')) opts = opts.slice().sort((a, b) => a.v - b.v);
+  else opts = shuffle(opts);
+  return { stem, choices: opts.map(o => o.s), answer: opts.indexOf(c), explain: ex, fig };
+}
+
+// ---------- Figures (inline SVG; "not drawn to scale") ----------
+function rectFig(l, w, u) {
+  const W = 200, H = Math.max(50, Math.min(120, 200 * w / l));
+  return `<svg class="fig" viewBox="0 0 260 ${H + 50}" width="260"><rect x="30" y="15" width="${W}" height="${H}" class="shape"/><text x="${30 + W / 2}" y="${H + 38}" text-anchor="middle">${l} ${u}</text><text x="${30 + W + 8}" y="${15 + H / 2 + 5}">${w} ${u}</text></svg>`;
+}
+function rightTriFig(a, b, c) { // a = vertical leg, b = horizontal leg, c = hypotenuse (labels)
+  return `<svg class="fig" viewBox="0 0 260 170" width="260"><polygon points="40,140 220,140 40,20" class="shape"/><polyline points="40,124 56,124 56,140" class="thin"/><text x="22" y="85" text-anchor="end">${a}</text><text x="130" y="162" text-anchor="middle">${b}</text><text x="140" y="72">${c}</text></svg>`;
+}
+function triFig(A, B, C) {
+  return `<svg class="fig" viewBox="0 0 260 160" width="260"><polygon points="20,135 240,135 160,20" class="shape"/><text x="46" y="128">${A}</text><text x="200" y="128">${B}</text><text x="150" y="52">${C}</text></svg>`;
+}
+const SCALE_NOTE = '<div class="fig-note">Note: Figure not drawn to scale.</div>';
+
+// ---------- Generators ----------
+const ST = { N: 'Numbers & Operations', A: 'Algebra', G: 'Geometry & Measurement', D: 'Data & Probability' };
+const GENS = [];
+function G(id, secs, strand, lv, fn) { GENS.push({ id, secs, strand: ST[strand], lv, fn }); }
+
+G('change', ['qr'], 'N', [1, 2], L => {
+  const n = R(2, 6); const p = L === 1 ? R(1, 8) + pick([0, .25, .5, .75]) : rnd2(R(1, 9) + R(1, 19) * .05);
+  const item = pick(['notebooks', 'gel pens', 'bottles of water', 'bags of popcorn', 'packs of trading cards', 'granola bars']);
+  const who = nm(); const total = rnd2(n * p); const B = [5, 10, 20, 50, 100].find(b => b > total);
+  const ans = rnd2(B - total);
+  return mk({ stem: `${who} buys ${n} ${item} for ${money(p)} each and pays with a ${money(B)} bill. How much change should ${who} receive?`,
+    ans, wrong: [total, rnd2(B - p), rnd2(B - (n - 1) * p), rnd2(ans + 1)], fmt: money, step: .5,
+    ex: `First find the total cost: ${n} × ${money(p)} = ${money(total)}. Then subtract from the amount paid: ${money(B)} − ${money(total)} = <b>${money(ans)}</b>.` });
+});
+
+G('multiStep', ['qr'], 'N', [1, 2], L => {
+  const b = R(4, 9), per = R(12, L === 1 ? 24 : 36), total = b * per, g = R(10, total - 10);
+  const who = nm();
+  return mk({ stem: `A school orders ${b} boxes of pencils. Each box holds ${per} pencils. ${who}’s class uses ${g} of the pencils. How many pencils are left?`,
+    ans: total - g, wrong: [total, total + g, b * (per - g) > 0 ? b * (per - g) : null, total - g + per],
+    ex: `Total pencils: ${b} × ${per} = ${total}. Pencils left: ${total} − ${g} = <b>${total - g}</b>.` });
+});
+
+G('fracOf', ['qr', 'ma'], 'N', [1, 2], L => {
+  const d = pick([3, 4, 5, 6, 8, 10]); let n; do n = R(1, d - 1); while (gcd(n, d) !== 1);
+  const N = d * R(3, L === 1 ? 8 : 15), ans = N * n / d;
+  const [a, b, c] = pick([['students in the school band', 'students', 'play a brass instrument'], ['marbles in a jar', 'marbles', 'are blue'],
+    ['pages in a book', 'pages', 'have pictures'], ['apples in a crate', 'apples', 'are green'], ['runners in a race', 'runners', 'finish in under an hour']]);
+  return mk({ stem: `There are ${N} ${a}. If ${fr(n, d)} of them ${c}, how many ${b} ${c}?`,
+    ans, wrong: [N / d, N - ans, ans + N / d, N - N / d],
+    ex: `Split ${N} into ${d} equal parts: ${N} ÷ ${d} = ${N / d}. Then take ${n} of those parts: ${N / d} × ${n} = <b>${ans}</b>.` });
+});
+
+G('fracRemain', ['qr'], 'N', [2, 3], () => {
+  const [an, ad] = pick([[1, 3], [1, 4], [1, 2], [2, 5], [3, 4]]), [bn, bd] = pick([[1, 4], [1, 3], [1, 2], [2, 3]]);
+  const M = ad * bd * R(2, 8); const after = M * (ad - an) / ad, spent = after * bn / bd, left = after - spent;
+  const who = nm();
+  return mk({ stem: `${who} had $${M}, spent ${fr(an, ad)} of it on a jacket, and then spent ${fr(bn, bd)} of the <i>remaining</i> money on lunch. How much money was left?`,
+    ans: left, wrong: [M - M * an / ad - M * bn / bd, M * an / ad, after, spent], fmt: dollars, intOnly: true,
+    ex: `Jacket: ${fr(an, ad)} × $${M} = $${M * an / ad}, leaving $${after}. Lunch: ${fr(bn, bd)} × $${after} = $${spent}. Left: $${after} − $${spent} = <b>$${left}</b>. (A common mistake is taking ${fr(bn, bd)} of the original $${M} instead of the remaining money.)` });
+});
+
+G('rect', ['ma'], 'G', [1, 2], () => {
+  const l = R(4, 15), w = R(2, l - 1), u = pick(['cm', 'in.', 'ft', 'm']);
+  const unitName = { 'cm': 'centimeters', 'in.': 'inches', 'ft': 'feet', 'm': 'meters' }[u];
+  if (Math.random() < .5) return mk({ stem: `What is the area of the rectangle shown, in square ${unitName}?`, fig: rectFig(l, w, u),
+    ans: l * w, wrong: [2 * (l + w), l + w, 2 * l + w, l * w + l],
+    ex: `Area = length × width = ${l} × ${w} = <b>${l * w}</b> square ${unitName}.` });
+  return mk({ stem: `What is the perimeter of the rectangle shown, in ${unitName}?`, fig: rectFig(l, w, u),
+    ans: 2 * (l + w), wrong: [l * w, l + w, 2 * l + w, 4 * l],
+    ex: `Perimeter = 2 × (length + width) = 2 × (${l} + ${w}) = <b>${2 * (l + w)}</b> ${unitName}.` });
+});
+
+G('rectRev', ['qr'], 'G', [1, 2, 3], () => {
+  const l = R(5, 14), w = R(2, l - 1), P = 2 * (l + w);
+  return mk({ stem: `A rectangle has a perimeter of ${P} inches. Its length is ${l} inches. What is its area, in square inches?`,
+    ans: l * w, wrong: [l * (P - 2 * l), P * l / 2, P - l, (P / 4) ** 2, l * (P / 2)],
+    ex: `Length + width = half the perimeter = ${P / 2}, so the width is ${P / 2} − ${l} = ${w}. Area = ${l} × ${w} = <b>${l * w}</b> square inches.` });
+});
+
+G('seq', ['qr'], 'A', [1, 2, 3], L => {
+  const t = L === 1 ? pick(['ar', 'ar', 'geo']) : L === 2 ? pick(['ar', 'grow', 'geo', 'nth']) : pick(['nth', 'grow', 'geo', 'nth']);
+  if (t === 'ar') { const a = R(1, 20), d = R(2, 9); const s = [0, 1, 2, 3, 4].map(i => a + i * d); const ans = a + 5 * d;
+    return mk({ stem: `What number comes next in the pattern?<div class="seq">${s.join(', ')}, ___</div>`, ans, wrong: [ans + d, ans + 1, ans - 1, s[4] * 2],
+      ex: `Each number is ${d} more than the one before. ${s[4]} + ${d} = <b>${ans}</b>.` }); }
+  if (t === 'geo') { const a = R(1, 5), r = pick([2, 3]); const s = [0, 1, 2, 3].map(i => a * r ** i); const ans = a * r ** 4;
+    return mk({ stem: `What number comes next in the pattern?<div class="seq">${s.join(', ')}, ___</div>`, ans, wrong: [s[3] + (s[3] - s[2]), ans + r, ans * r, s[3] + r],
+      ex: `Each number is multiplied by ${r}. ${s[3]} × ${r} = <b>${ans}</b>.` }); }
+  if (t === 'grow') { const a = R(1, 10), d = R(1, 3); const s = [a]; for (let i = 0; i < 4; i++) s.push(s[i] + d + i); const ans = s[4] + d + 4;
+    return mk({ stem: `What number comes next in the pattern?<div class="seq">${s.join(', ')}, ___</div>`, ans, wrong: [ans - 1, ans + 1, s[4] + d + 3, ans + 2],
+      ex: `The differences grow by 1 each time: +${d}, +${d + 1}, +${d + 2}, +${d + 3}, so next is +${d + 4}. ${s[4]} + ${d + 4} = <b>${ans}</b>.` }); }
+  const a = R(2, 15), d = R(2, 9), n = pick([20, 25, 30, 40, 50]); const ans = a + (n - 1) * d;
+  return mk({ stem: `The first term of a sequence is ${a}, and each term after that is ${d} more than the term before it. What is the ${n}th term?`,
+    ans, wrong: [a + n * d, n * d, a + (n - 2) * d, a * n],
+    ex: `To get to the ${n}th term you add ${d} a total of ${n - 1} times (not ${n}). ${a} + ${n - 1} × ${d} = <b>${ans}</b>.` });
+});
+
+G('elapsed', ['ma'], 'G', [1, 2], () => {
+  const s = R(7, 11) * 60 + pick([0, 15, 20, 30, 40, 45, 50]), dur = R(1, 3) * 60 + pick([10, 15, 25, 35, 40, 45, 55]), e = s + dur;
+  const ev = pick(['A movie starts', 'A soccer tournament begins', 'A road trip starts', 'A museum tour begins']);
+  return mk({ stem: `${ev} at ${fmtTime(s)} and lasts ${Math.floor(dur / 60)} hour${dur >= 120 ? 's' : ''} ${dur % 60} minutes. At what time does it end?`,
+    ans: e, wrong: [e - 60, e + 60, e - 10, e + 30], fmt: fmtTime, step: 15,
+    ex: `Start at ${fmtTime(s)}. Add ${Math.floor(dur / 60)} hour${dur >= 120 ? 's' : ''} → ${fmtTime(s + Math.floor(dur / 60) * 60)}. Then add ${dur % 60} minutes → <b>${fmtTime(e)}</b>` });
+});
+
+G('mean', ['ma'], 'D', [1, 2, 3], L => {
+  if (L === 1 || Math.random() < .4) {
+    const n = pick([4, 5]); const a = Array.from({ length: n }, () => R(4, 30)); let S = a.reduce((x, y) => x + y, 0);
+    const adj = (n - S % n) % n; a[n - 1] += adj; S += adj; const ans = S / n; const srt = a.slice().sort((x, y) => x - y);
+    return mk({ stem: `What is the mean (average) of these numbers?<div class="seq">${a.join(', ')}</div>`,
+      ans, wrong: [S, srt[Math.floor(n / 2)], S / (n - 1), ans + 2], intOnly: true,
+      ex: `Add them: ${a.join(' + ')} = ${S}. Divide by how many there are (${n}): ${S} ÷ ${n} = <b>${ans}</b>.` });
+  }
+  let k, a, b, ans; do { k = R(3, 5); a = R(78, 88); b = a + R(1, 3); ans = (k + 1) * b - k * a; } while (ans > 100);
+  const who = nm();
+  return mk({ stem: `${who}’s average score on ${k} tests is ${a}. What score does ${who} need on the next test to raise the average to ${b}?`,
+    ans, wrong: [b, b + (b - a), 2 * b - a + 1, ans - (b - a)],
+    ex: `Total so far: ${k} × ${a} = ${k * a}. Needed total for ${k + 1} tests: ${k + 1} × ${b} = ${(k + 1) * b}. Score needed: ${(k + 1) * b} − ${k * a} = <b>${ans}</b>.` });
+});
+
+G('addFrac', ['ma'], 'N', [1, 2], L => {
+  let b, d, a, c;
+  do { b = pick([2, 3, 4, 5, 6, 8]); d = L === 1 ? b * pick([1, 2, 3]) : pick([3, 4, 5, 6, 8, 10, 12]); if (L === 1 && d > 12) d = b * 2;
+    a = R(1, b - 1); c = R(1, d - 1); } while (gcd(a, b) !== 1 || gcd(c, d) !== 1 || b === d && L > 1);
+  const sub = L > 1 && Math.random() < .4 && a * d > c * b;
+  const nn = sub ? a * d - c * b : a * d + c * b, dd = b * d;
+  const Ld = lcm(b, d), na = a * Ld / b, nc = c * Ld / d, op = sub ? '−' : '+', rn = sub ? na - nc : na + nc;
+  const simp = gcd(rn, Ld) > 1 || rn > Ld;
+  return mk({ stem: `${fr(a, b)} ${op} ${fr(c, d)} =`,
+    ans: F(nn, dd, true), wrong: [F(sub ? Math.abs(a - c) || 1 : a + c, b + d, true), F(a * c, b * d), F(sub ? Math.abs(a - c) || 2 : a + c, Ld, true), F(nn + 1, dd, true), F(nn, dd + 1, true)],
+    ex: `Rewrite both fractions with the common denominator ${Ld}: ${fh(na, Ld)} ${op} ${fh(nc, Ld)} = ${fh(rn, Ld)}${simp ? `, which simplifies to <b>${fr(nn, dd, true)}</b>` : ''}. Answer: <b>${fr(nn, dd, true)}</b>. Never add or subtract the denominators.` });
+});
+
+G('decimal', ['ma'], 'N', [1, 2], L => {
+  if (Math.random() < .5) {
+    const a = R(11, 95) / 10, b = pick([.5, .2, .4, 1.5, 2.5, .3, 3]); const ans = rnd(a * b);
+    const bInt = Number.isInteger(b), ai = Math.round(a * 10), bi = bInt ? b : Math.round(b * 10), places = bInt ? 1 : 2;
+    return mk({ stem: `${num(a)} × ${num(b)} =`, ans, wrong: [ans * 10, ans / 10, rnd(a + b), ans + 1],
+      ex: `Ignore the decimal points and multiply: ${ai} × ${bi} = ${ai * bi}. The factors have ${places} decimal place${places > 1 ? 's' : ''} in total, so move the decimal point ${places} place${places > 1 ? 's' : ''} left: <b>${num(ans)}</b>.` });
+  }
+  const a = R(105, 495) / 10, b = R(105, 995) / 100, sub = L > 1 && Math.random() < .5 && a > b;
+  const ans = rnd(sub ? a - b : a + b);
+  return mk({ stem: `${num(a)} ${sub ? '−' : '+'} ${num(b)} =`, ans, wrong: [rnd(sub ? a - b / 10 : a + b / 10), rnd(sub ? Math.abs(a * 10 - b) / 10 : a + b * 10), rnd(ans + .9), rnd(ans - 1)],
+    ex: `Line up the decimal points (write ${num(a)} as ${a.toFixed(2)}): ${a.toFixed(2)} ${sub ? '−' : '+'} ${b.toFixed(2)} = <b>${num(ans)}</b>.` });
+});
+
+G('units', ['ma'], 'G', [1, 2], () => {
+  const [big, small, f] = pick([['feet', 'inches', 12], ['yards', 'feet', 3], ['hours', 'minutes', 60], ['gallons', 'quarts', 4], ['pounds', 'ounces', 16], ['meters', 'centimeters', 100], ['kilograms', 'grams', 1000], ['days', 'hours', 24]]);
+  const a = R(2, 6), b = R(1, f - 1);
+  const ans = a * f + b;
+  return mk({ stem: `How many ${small} are in ${a} ${big} ${b} ${small}?`, ans, wrong: [a * f, a * 10 + b, (a + 1) * f, a * f - b],
+    ex: `There are ${f} ${small} in 1 ${big.replace(/s$/, '').replace('feet', 'foot')}. ${a} × ${f} = ${a * f}, then add ${b}: ${a * f} + ${b} = <b>${ans}</b> ${small}.` });
+});
+
+G('prob', ['ma', 'qr'], 'D', [1, 2, 3], L => {
+  const r = R(2, 8), b = R(2, 8), g = R(1, 6), t = r + b + g;
+  const t3 = L === 3 && Math.random() < .5;
+  if (t3) {
+    return mk({ stem: `A bag contains ${r} red, ${b} blue, and ${g} green marbles. A marble is drawn, its color is recorded, and it is put back. Then a second marble is drawn. What is the probability that both marbles are red?`,
+      ans: F(r * r, t * t), wrong: [F(r, t), F(2 * r, t), F(r * (r - 1), t * (t - 1)), F(r * r, 2 * t)],
+      ex: `With replacement, each draw has probability ${fr(r, t)} of red. Multiply: ${fr(r, t)} × ${fr(r, t)} = <b>${fr(r * r, t * t)}</b>.` });
+  }
+  const not = L > 1 && Math.random() < .4;
+  if (not) return mk({ stem: `A bag contains ${r} red, ${b} blue, and ${g} green marbles. If one marble is chosen at random, what is the probability that it is <i>not</i> red?`,
+    ans: F(b + g, t), wrong: [F(r, t), F(b, t), F(b + g, r), F(1, 3)],
+    ex: `There are ${t} marbles in all, and ${b} + ${g} = ${b + g} of them are not red. Probability = ${fh(b + g, t)}${gcd(b + g, t) > 1 ? ` = <b>${fr(b + g, t)}</b>` : ''}.` });
+  return mk({ stem: `A bag contains ${r} red, ${b} blue, and ${g} green marbles. If one marble is chosen at random, what is the probability that it is blue?`,
+    ans: F(b, t), wrong: [F(b, r + g), F(r + g, t), F(1, 3), F(1, b), F(b + 1, t)],
+    ex: `Probability = (number of blue) ÷ (total) = ${b} ÷ ${t} = <b>${fr(b, t)}</b>. Be careful to divide by the <i>total</i> (${t}), not by the number of other marbles.` });
+});
+
+G('ratio', ['qr'], 'N', [1, 2, 3], L => {
+  let a, b; do { a = R(1, 5); b = R(2, 7); } while (gcd(a, b) !== 1 || a === b);
+  const k = R(2, 9); const [x, y, what] = pick([['boys', 'girls', 'students in a class'], ['red marbles', 'blue marbles', 'marbles in a bag'], ['cats', 'dogs', 'animals at a shelter']]);
+  if (L === 3 && b > a && Math.random() < .5) {
+    const diff = (b - a) * k;
+    return mk({ stem: `The ratio of ${x} to ${y} is ${a} : ${b}. There are ${diff} more ${y} than ${x}. How many ${what} are there in all?`,
+      ans: (a + b) * k, wrong: [b * k, diff * (a + b), a * k, (a + b) * diff / a],
+      ex: `The difference in parts is ${b} − ${a} = ${b - a}, and ${b - a} parts = ${diff}, so 1 part = ${k}. Total = ${a + b} parts × ${k} = <b>${(a + b) * k}</b>.` });
+  }
+  const tot = (a + b) * k;
+  return mk({ stem: `There are ${tot} ${what}. The ratio of ${x} to ${y} is ${a} : ${b}. How many ${y} are there?`,
+    ans: b * k, wrong: [a * k, tot - a, tot / b, b * k + k], intOnly: true,
+    ex: `The ratio has ${a} + ${b} = ${a + b} parts. Each part is ${tot} ÷ ${a + b} = ${k}. ${y[0].toUpperCase() + y.slice(1)}: ${b} × ${k} = <b>${b * k}</b>.` });
+});
+
+G('percent', ['ma', 'qr'], 'N', [2, 3], L => {
+  const t = L === 2 ? pick(['of', 'disc', 'chg']) : pick(['of', 'disc', 'chg', 'succ']);
+  if (t === 'of') { const p = pick([10, 15, 20, 25, 30, 40, 60, 75]), N = 20 * R(2, 20); const ans = p * N / 100;
+    return mk({ stem: `What is ${p}% of ${N}?`, ans, wrong: [N / p, ans * 10, N - ans, ans / 10],
+      ex: `${p}% = ${p / 100}. ${p / 100} × ${N} = <b>${num(ans)}</b>.` }); }
+  if (t === 'disc') { const P = 4 * R(5, 30), d = pick([10, 20, 25, 30, 40, 50]); const ans = P * (100 - d) / 100;
+    return mk({ stem: `A jacket originally costs $${P}. It is on sale for ${d}% off. What is the sale price?`, ans, wrong: [P * d / 100, P - d, P * (100 + d) / 100, ans - 5], fmt: dollars,
+      ex: `Discount: ${d}% of $${P} = $${num(P * d / 100)}. Sale price: $${P} − $${num(P * d / 100)} = <b>$${num(ans)}</b>.` }); }
+  if (t === 'chg') { const A = pick([20, 40, 50, 80, 25]), p = pick([10, 20, 25, 50, 75, 40]); const B = A * (100 + p) / 100;
+    if (!Number.isInteger(B)) return null;
+    return mk({ stem: `The price of a ticket increased from $${A} to $${B}. By what percent did the price increase?`, ans: p, wrong: [B - A, rnd((B - A) / B * 100, 1), p * 2, 100 - p], fmt: v => num(v) + '%',
+      ex: `Percent change = (change ÷ original) × 100 = (${B - A} ÷ ${A}) × 100 = <b>${p}%</b>. Divide by the <i>original</i> price, not the new one.` }); }
+  const P = 100 * R(1, 5), p = pick([10, 20, 25, 50]); const ans = P * (1 + p / 100) * (1 - p / 100);
+  return mk({ stem: `A store raises the price of a $${P} bicycle by ${p}%. Later, it lowers the new price by ${p}%. What is the final price?`, ans, wrong: [P, P * (1 + p / 100), P * (1 - p / 100), ans + p], fmt: dollars,
+    ex: `After the increase: $${P} × ${1 + p / 100} = $${num(P * (1 + p / 100))}. After the decrease: $${num(P * (1 + p / 100))} × ${1 - p / 100} = <b>$${num(ans)}</b>. It does not return to $${P} because the second ${p}% is taken of a larger amount.` });
+});
+
+G('linEq', ['ma'], 'A', [2, 3], L => {
+  if (L === 2 || Math.random() < .4) {
+    const a = R(2, 9); let x; do x = R(-6, 12); while (!x); let b; do b = R(-20, 20); while (!b); const c = a * x + b;
+    return mk({ stem: `If ${lin(a, b)} = ${num(c)}, what is the value of ${X}?`, ans: x, wrong: [(c + b) / a, c - b, x + 2, -x, (c - b) / a + 1], intOnly: true, neg: true,
+      ex: `${b > 0 ? `Subtract ${b} from` : `Add ${-b} to`} both sides: ${lin(a, 0)} = ${num(c - b)}. Divide both sides by ${a}: ${X} = <b>${num(x)}</b>.` });
+  }
+  const a = R(2, 6); let b; do b = R(-5, 5); while (!b); let c; do c = R(1, 9); while (c === a); const x = R(-6, 8), d = a * (x + b) - c * x;
+  return mk({ stem: `If ${a}(${lin(1, b)}) = ${lin(c, d)}, what is the value of ${X}?`, ans: x, wrong: [-x, x + 2, (d - b) / (a - c), x - 3], intOnly: true, neg: true,
+    ex: `Distribute: ${lin(a, a * b)} = ${lin(c, d)}. Move the ${X}-terms to one side and numbers to the other: ${lin(a - c, 0)} = ${num(d - a * b)}. So ${X} = ${num(d - a * b)} ÷ ${paren(a - c)} = <b>${num(x)}</b>.` });
+});
+
+G('orderOps', ['ma'], 'N', [1, 2], L => {
+  const t = L === 1 ? pick([0, 1]) : pick([0, 1, 2]);
+  if (t === 0) { const a = R(2, 20), b = R(2, 9), c = R(2, 9), d = R(1, a); const ans = a + b * c - d;
+    return mk({ stem: `${a} + ${b} × ${c} − ${d} =`, ans, wrong: [(a + b) * c - d, a + b * (c - d), a + b + c - d, (a + b) * (c - d)],
+      ex: `Multiply first: ${b} × ${c} = ${b * c}. Then work left to right: ${a} + ${b * c} − ${d} = <b>${ans}</b>.` }); }
+  if (t === 1) { const c = R(2, 6), d = pick([2, 3, 4, 6]); let a, b; do { a = R(2, 15); b = R(2, 15); } while (((a + b) * c) % d); const ans = (a + b) * c / d;
+    return mk({ stem: `(${a} + ${b}) × ${c} ÷ ${d} =`, ans, wrong: [a + b * c / d, (a + b) * (c / d) + 1, a + b * c, (a + b) / (c * d)], intOnly: true,
+      ex: `Parentheses first: ${a} + ${b} = ${a + b}. Then left to right: ${a + b} × ${c} = ${(a + b) * c}, and ${(a + b) * c} ÷ ${d} = <b>${ans}</b>.` }); }
+  const a = R(2, 12), b = R(2, 5), c = R(2, 4); const ans = a + b * b * c;
+  return mk({ stem: `${a} + ${b}<sup>2</sup> × ${c} =`, ans, wrong: [(a + b * b) * c, a + (b * c) ** 2, a + b * 2 * c, (a + b) ** 2 * c],
+    ex: `Exponent first: ${b}<sup>2</sup> = ${b * b}. Then multiply: ${b * b} × ${c} = ${b * b * c}. Finally add: ${a} + ${b * b * c} = <b>${ans}</b>.` });
+});
+
+G('exponent', ['ma'], 'A', [2, 3], L => {
+  if (L === 2 && Math.random() < .5) { const a = pick([2, 3, 5]), m = R(2, a === 2 ? 5 : 3), b = pick([2, 3, 4]), n = 2; const ans = a ** m + b ** n;
+    return mk({ stem: `${a}<sup>${m}</sup> + ${b}<sup>${n}</sup> =`, ans, wrong: [a * m + b * n, (a + b) ** (m + n > 6 ? 2 : m + n), a ** m * b ** n, ans + a],
+      ex: `${a}<sup>${m}</sup> = ${a ** m} and ${b}<sup>${n}</sup> = ${b ** n}. ${a ** m} + ${b ** n} = <b>${ans}</b>.` }); }
+  const a = R(2, 7), b = R(2, 5), t = pick(['mul', 'pow', 'div']);
+  const E = e => ({ s: `${X}<sup>${e}</sup>`, v: e });
+  if (t === 'mul') return mk({ stem: `Which expression is equal to ${X}<sup>${a}</sup> · ${X}<sup>${b}</sup>?`, ans: E(a + b), wrong: [E(a * b), E(Math.abs(a - b) || a + b + 1), E(a + b + 1), E(a * b + 1)],
+    ex: `When multiplying powers with the same base, <b>add</b> the exponents: ${a} + ${b} = ${a + b}, so the answer is <b>${X}<sup>${a + b}</sup></b>.` });
+  if (t === 'pow') return mk({ stem: `Which expression is equal to (${X}<sup>${a}</sup>)<sup>${b}</sup>?`, ans: E(a * b), wrong: [E(a + b), E(a ** b > 40 ? a * b + 2 : a ** b), E(a * b - 1), E(a * b + b)],
+    ex: `A power raised to a power: <b>multiply</b> the exponents: ${a} × ${b} = ${a * b}. Answer: <b>${X}<sup>${a * b}</sup></b>.` });
+  const big = a + b + 2;
+  return mk({ stem: `Which expression is equal to ${X}<sup>${big}</sup> ÷ ${X}<sup>${b}</sup>? (${X} ≠ 0)`, ans: E(big - b), wrong: [E(big + b), E(big * b), E(Math.round(big / b) === big - b ? big - b + 1 : Math.round(big / b)), E(big - b - 1)],
+    ex: `When dividing powers with the same base, <b>subtract</b> the exponents: ${big} − ${b} = ${big - b}. Answer: <b>${X}<sup>${big - b}</sup></b>.` });
+});
+
+G('triangle', ['ma'], 'G', [1, 2, 3], L => {
+  const t = L === 1 ? 'sum' : L === 2 ? pick(['sum', 'iso']) : pick(['iso', 'ext', 'sum']);
+  if (t === 'sum') { const a = R(30, 80), b = R(30, 150 - a), c = 180 - a - b;
+    return mk({ stem: `In the triangle shown, what is the value of ${X}?`, fig: triFig(a + '°', b + '°', X + '°') + SCALE_NOTE, ans: c, wrong: [180 - a, 360 - a - b, a + b, 90 - Math.min(a, b)],
+      ex: `The angles of a triangle add up to 180°. ${X} = 180 − ${a} − ${b} = <b>${c}</b>.` }); }
+  if (t === 'iso') { const v = 2 * R(10, 60), ans = (180 - v) / 2;
+    return mk({ stem: `In an isosceles triangle, the angle between the two equal sides measures ${v}°. What is the measure of each of the other two angles?`, ans, wrong: [180 - v, v, 90 - v / 4, ans + 10],
+      ex: `The two base angles are equal and the three angles total 180°. Each base angle = (180 − ${v}) ÷ 2 = <b>${ans}°</b>.`, fmt: v => num(v) + '°' }); }
+  const a = R(30, 70), b = R(30, 70);
+  return mk({ stem: `In a triangle, two of the angles measure ${a}° and ${b}°. What is the measure of an exterior angle at the third vertex?`, ans: a + b, wrong: [180 - a - b, 360 - a - b, 180 - a, 90 + a - b > 0 ? 90 + Math.abs(a - b) : null],
+    ex: `The third angle is 180 − ${a} − ${b} = ${180 - a - b}°. The exterior angle is its supplement: 180 − ${180 - a - b} = <b>${a + b}°</b>. (Shortcut: an exterior angle equals the sum of the two remote interior angles.)`, fmt: v => num(v) + '°' });
+});
+
+G('circle', ['ma'], 'G', [2, 3], () => {
+  const r = R(2, 10), giveD = Math.random() < .5, area = Math.random() < .5, d = 2 * r;
+  const P = k => ({ s: (k === 1 ? '' : num(k)) + 'π', v: k });
+  const given = giveD ? `diameter of ${d}` : `radius of ${r}`;
+  if (area) return mk({ stem: `A circle has a ${given} centimeters. What is its area, in square centimeters?`, ans: P(r * r), wrong: [P(2 * r), P(d * d), P(r), P(2 * r * r), P(4 * r)],
+    ex: `${giveD ? `The radius is half the diameter: ${d} ÷ 2 = ${r}. ` : ''}Area = πr<sup>2</sup> = π × ${r}<sup>2</sup> = <b>${r * r}π</b>.` });
+  return mk({ stem: `A circle has a ${given} centimeters. What is its circumference, in centimeters?`, ans: P(2 * r), wrong: [P(r * r), P(r), P(4 * r), P(d * d), P(3 * r)],
+    ex: `Circumference = 2πr = πd = π × ${d} = <b>${d}π</b>.` });
+});
+
+G('pyth', ['ma', 'qr'], 'G', [2, 3], () => {
+  const [p, q, h] = pick([[3, 4, 5], [5, 12, 13], [8, 15, 17], [6, 8, 10], [7, 24, 25], [9, 12, 15]]);
+  const k = h <= 13 ? R(1, 2) : 1, a = p * k, b = q * k, c = h * k;
+  if (Math.random() < .5) return mk({ stem: `In the right triangle shown, what is the length of the hypotenuse?`, fig: rightTriFig(a, b, '?') + SCALE_NOTE,
+    ans: c, wrong: [a + b, b + 1, Math.round((a + b) / 2) + 2, c + 2],
+    ex: `Use the Pythagorean theorem: ${a}<sup>2</sup> + ${b}<sup>2</sup> = ${a * a} + ${b * b} = ${c * c}. √${c * c} = <b>${c}</b>.` });
+  return mk({ stem: `In the right triangle shown, what is the value of ${X}?`, fig: rightTriFig(a, X, c) + SCALE_NOTE,
+    ans: b, wrong: [c - a, c + a, a, b + 2, b - 1],
+    ex: `${a}<sup>2</sup> + ${X}<sup>2</sup> = ${c}<sup>2</sup>, so ${X}<sup>2</sup> = ${c * c} − ${a * a} = ${b * b}, and ${X} = <b>${b}</b>.` });
+});
+
+G('slope', ['ma'], 'A', [3], () => {
+  let x1, y1, x2, y2, dx, dy;
+  do { x1 = R(-5, 5); y1 = R(-5, 5); x2 = R(-5, 7); y2 = R(-5, 7); dx = x2 - x1; dy = y2 - y1; } while (!dx || !dy || Math.abs(dx) === Math.abs(dy) || x2 === x1);
+  return mk({ stem: `What is the slope of the line that passes through the points (${num(x1)}, ${num(y1)}) and (${num(x2)}, ${num(y2)})?`,
+    ans: F(dy, dx), wrong: [F(dx, dy), F(-dy, dx), F(-dx, dy), F(y2 + y1, x2 + x1 || 1), F(dy + 1, dx)],
+    ex: `Slope = (change in y) ÷ (change in x) = (${num(y2)} − ${paren(y1)}) ÷ (${num(x2)} − ${paren(x1)}) = ${num(dy)} ÷ ${num(dx)} = <b>${fr(dy, dx)}</b>.` });
+});
+
+G('system', ['ma', 'qr'], 'A', [3], () => {
+  const x = R(3, 15), y = R(1, x - 1), S = x + y, D = x - y, askY = Math.random() < .5;
+  return mk({ stem: `If ${X} + <i>y</i> = ${S} and ${X} − <i>y</i> = ${D}, what is the value of ${askY ? '<i>y</i>' : X}?`,
+    ans: askY ? y : x, wrong: askY ? [x, S - y + 1, D, S / 2] : [y, S, D, x * y], intOnly: true,
+    ex: `Add the two equations: 2${X} = ${S + D}, so ${X} = ${x}. Then <i>y</i> = ${S} − ${x} = ${y}. The answer is <b>${askY ? y : x}</b>.` });
+});
+
+G('quad', ['ma'], 'A', [3], () => {
+  let r1, r2; do { r1 = R(-6, 8); r2 = R(-6, 8); } while (!r1 || !r2 || r1 === r2 || r1 + r2 === 0);
+  const b = -(r1 + r2), c = r1 * r2;
+  return mk({ stem: `Which value of ${X} is a solution of ${poly(1, b, c)} = 0?`, ans: r1, wrong: [-r1, -r2, r1 + r2, c, r1 + 1].filter(w => w !== r2), neg: true,
+    ex: `Factor: (${lin(1, -r1)})(${lin(1, -r2)}) = 0, so ${X} = ${num(r1)} or ${X} = ${num(r2)}. Of the choices, <b>${num(r1)}</b> is a solution. You can check by substituting it back in.` });
+});
+
+G('lcmWord', ['qr'], 'N', [1, 2], () => {
+  if (Math.random() < .55) {
+    let a, b; do { a = pick([4, 6, 8, 9, 10, 12, 15, 18, 20]); b = pick([4, 6, 8, 9, 10, 12, 15, 18, 20]); } while (a >= b || lcm(a, b) > 90 || lcm(a, b) === b);
+    const L = lcm(a, b);
+    return mk({ stem: `Bus A leaves the station every ${a} minutes, and Bus B leaves every ${b} minutes. Both buses leave at 8:00 a.m. What is the next time they will leave at the same time?`,
+      ans: 480 + L, wrong: [480 + a * b, 480 + a + b, 480 + b, 480 + L + a], fmt: fmtTime, step: 5,
+      ex: `Find the least common multiple of ${a} and ${b}. Multiples of ${b}: ${[1, 2, 3, 4].map(i => b * i).join(', ')}… The first one that is also a multiple of ${a} is ${L}. ${L} minutes after 8:00 a.m. is <b>${fmtTime(480 + L)}</b>.` });
+  }
+  const g = pick([4, 6, 8, 12]); let m, n; do { m = R(2, 6); n = R(2, 7); } while (gcd(m, n) !== 1 || m === n);
+  const A = g * m, B = g * n, who = nm();
+  return mk({ stem: `${who} has ${A} red beads and ${B} blue beads. ${who} wants to make identical bracelets using all the beads, with the same number of red beads and the same number of blue beads on each. What is the greatest number of bracelets that can be made?`,
+    ans: g, wrong: [m, n, g / 2, A + B, g * 2],
+    ex: `The number of bracelets must divide both ${A} and ${B}. The greatest common factor of ${A} and ${B} is <b>${g}</b> (each bracelet gets ${m} red and ${n} blue).` });
+});
+
+G('negatives', ['ma'], 'N', [2, 3], () => {
+  const a = R(2, 12), b = R(2, 9), c = R(2, 6), t = R(0, 2);
+  if (t === 0) { const ans = a + b * c;
+    return mk({ stem: `${a} − (${num(-b)}) × ${c} =`, ans, wrong: [a - b * c, (a + b) * c, -(a + b * c), ans - 2 * c], neg: true,
+      ex: `Multiply first: (${num(-b)}) × ${c} = ${num(-b * c)}. Subtracting a negative is adding: ${a} − (${num(-b * c)}) = ${a} + ${b * c} = <b>${ans}</b>.` }); }
+  if (t === 1) { const ans = a * b - c;
+    return mk({ stem: `(${num(-a)}) × (${num(-b)}) − ${c} =`, ans, wrong: [-a * b - c, a * b + c, c - a * b, -a * b + c], neg: true,
+      ex: `A negative times a negative is positive: (${num(-a)}) × (${num(-b)}) = ${a * b}. Then ${a * b} − ${c} = <b>${num(ans)}</b>.` }); }
+  const q = b * c, ans = -a - b;
+  return mk({ stem: `${num(-a)} + ${q} ÷ (${num(-c)}) =`, ans, wrong: [-a + b, a + b, a - b, (-a + q) / -c], neg: true, intOnly: true,
+    ex: `Divide first: ${q} ÷ (${num(-c)}) = ${num(-b)}. Then ${num(-a)} + (${num(-b)}) = <b>${num(ans)}</b>.` });
+});
+
+G('sciNot', ['ma'], 'N', [3], () => {
+  let a, b; do { a = pick([1.5, 2, 2.5, 3, 4, 1.2]); b = pick([2, 3, 4, 2.5, 1.5]); } while (a * b >= 10);
+  const m = R(2, 8), n = R(-4, 6) || 3, c = rnd(a * b), e = m + n;
+  const S = (k, p) => ({ s: `${num(k)} × 10<sup>${num(p)}</sup>`, v: Math.log10(k) + p });
+  return mk({ stem: `(${num(a)} × 10<sup>${num(m)}</sup>) × (${num(b)} × 10<sup>${num(n)}</sup>) =`, ans: S(c, e), wrong: [S(c, m * n === e ? e + 2 : m * n), S(c, e + 1), S(rnd(a + b), e), S(c, e - 1)],
+    ex: `Multiply the numbers: ${num(a)} × ${num(b)} = ${num(c)}. Add the exponents: ${num(m)} + ${paren(n)} = ${num(e)}. Answer: <b>${num(c)} × 10<sup>${num(e)}</sup></b>.` });
+});
+
+G('ineq', ['ma'], 'A', [2, 3], L => {
+  let a; do a = L === 3 ? pick([-2, -3, -4, -5, 2, 3, 4, 5, 6]) : R(2, 6); while (!a);
+  let k; do k = R(-6, 9); while (!k); let b; do b = R(-12, 12); while (!b); const c = a * k + b;
+  const op = pick(['>', '<', '≥', '≤']), flip = { '>': '<', '<': '>', '≥': '≤', '≤': '≥' };
+  const sol = a > 0 ? op : flip[op];
+  const S = (o, v) => `${X} ${o} ${num(v)}`;
+  return mk({ stem: `Which inequality is equivalent to ${lin(a, b)} ${op} ${num(c)}?`, ans: S(sol, k), wrong: [S(flip[sol], k), S(sol, -k), S(sol, c - b)], sort: false,
+    ex: `${b > 0 ? `Subtract ${b} from` : `Add ${-b} to`} both sides: ${lin(a, 0)} ${op} ${num(c - b)}. Divide by ${num(a)}${a < 0 ? ' — and because you are dividing by a <b>negative</b> number, flip the inequality sign' : ''}: <b>${S(sol, k)}</b>.` });
+});
+
+G('func', ['ma'], 'A', [3], () => {
+  const a = R(1, 3), b = R(-5, 5), c = R(-9, 9), k = R(-4, -1);
+  const f = x => a * x * x + b * x + c, ans = f(k);
+  return mk({ stem: `If <i>f</i>(${X}) = ${poly(a, b, c)}, what is the value of <i>f</i>(${num(k)})?`, ans,
+    wrong: [-a * k * k + b * k + c, a * k * k - b * k + c, 2 * a * k + b * k + c, ans + 2], neg: true,
+    ex: `Substitute ${num(k)} for ${X}: ${a === 1 ? '' : a}(${num(k)})<sup>2</sup>${b ? ` ${b > 0 ? '+' : '−'} ${Math.abs(b) === 1 ? '' : Math.abs(b)}(${num(k)})` : ''}${c ? ` ${c > 0 ? '+' : '−'} ${Math.abs(c)}` : ''} = ${a * k * k}${b ? ` ${b * k >= 0 ? '+' : '−'} ${Math.abs(b * k)}` : ''}${c ? ` ${c > 0 ? '+' : '−'} ${Math.abs(c)}` : ''} = <b>${num(ans)}</b>. Remember that a negative number squared is positive.` });
+});
+
+G('consec', ['qr'], 'A', [2, 3], () => {
+  const n = pick([3, 4]), even = Math.random() < .5, st = even ? 2 : 1;
+  let s = R(5, 40); if (even && s % 2) s++;
+  const nums = Array.from({ length: n }, (_, i) => s + i * st), S = nums.reduce((x, y) => x + y, 0);
+  return mk({ stem: `The sum of ${n} consecutive ${even ? 'even ' : ''}integers is ${S}. What is the largest of these integers?`,
+    ans: nums[n - 1], wrong: [nums[n - 2], s, nums[n - 1] + st, Math.round(S / n)],
+    ex: `Call the smallest <i>n</i>: ${nums.map((_, i) => i ? `<i>n</i> + ${i * st}` : '<i>n</i>').join(' + ')} = ${S}. So ${n}<i>n</i> + ${nums.reduce((t, _, i) => t + i * st, 0)} = ${S}, giving <i>n</i> = ${s}. The integers are ${nums.join(', ')}, and the largest is <b>${nums[n - 1]}</b>.` });
+});
+
+G('rate', ['qr'], 'N', [2, 3], L => {
+  const [thing, unit, act] = pick([['pages', 'minutes', 'A printer prints'], ['miles', 'hours', 'A train travels'], ['bottles', 'minutes', 'A machine fills'], ['words', 'minutes', 'A typist types']]);
+  const u = R(3, 15) * (thing === 'words' ? 5 : 1), t1 = R(2, 6); let t2; do t2 = R(3, 12); while (t2 === t1);
+  const a = u * t1;
+  if (L === 3 && Math.random() < .5) { const X2 = u * t2;
+    return mk({ stem: `${act} ${a} ${thing} in ${t1} ${unit}. At this rate, how many ${unit} will it take to reach ${X2} ${thing}?`, ans: t2, wrong: [X2 / t1, t2 + t1, X2 - a, t2 * 2], intOnly: true,
+      ex: `The rate is ${a} ÷ ${t1} = ${u} ${thing} per ${unit.replace(/s$/, '')}. Time = ${X2} ÷ ${u} = <b>${t2}</b> ${unit}.` }); }
+  return mk({ stem: `${act} ${a} ${thing} in ${t1} ${unit}. At this rate, how many ${thing} in ${t2} ${unit}?`, ans: u * t2, wrong: [a + (t2 - t1), a * t2, u, u * t2 + u],
+    ex: `Find the unit rate: ${a} ÷ ${t1} = ${u} ${thing} per ${unit.replace(/s$/, '')}. Then ${u} × ${t2} = <b>${u * t2}</b> ${thing}.` });
+});
+
+G('table', ['qr', 'ma'], 'D', [1, 2, 3], L => {
+  const [title, c1, c2, rows] = pick([['Books Read in March', 'Student', 'Books', two().concat(two())], ['Fruit Sold at a Market', 'Fruit', 'Pounds', ['Apples', 'Pears', 'Plums', 'Peaches']], ['Votes for Class Mascot', 'Mascot', 'Votes', ['Owl', 'Tiger', 'Falcon', 'Bear']], ['Laps Swum This Week', 'Swimmer', 'Laps', ['Lane 1', 'Lane 2', 'Lane 3', 'Lane 4']]]);
+  const uniq = [...new Set(rows)]; while (uniq.length < 4) { const n = nm(); if (!uniq.includes(n)) uniq.push(n); }
+  let vals;
+  const pct = L === 3 && Math.random() < .5;
+  if (pct) { do { vals = [R(5, 18), R(5, 18), R(5, 18)]; vals.push(50 - vals[0] - vals[1] - vals[2]); } while (vals[3] < 3 || new Set(vals).size < 4); }
+  else { do vals = uniq.map(() => R(3, L === 1 ? 25 : 60)); while (new Set(vals).size < 4); }
+  const tbl = `<table class="data"><caption>${title}</caption><tr><th>${c1}</th><th>${c2}</th></tr>${uniq.map((r, i) => `<tr><td>${r}</td><td>${vals[i]}</td></tr>`).join('')}</table>`;
+  const total = vals.reduce((a, b) => a + b, 0), mx = Math.max(...vals), mn = Math.min(...vals);
+  const i = R(0, 3);
+  if (pct) return mk({ stem: `${tbl}What percent of the total ${c2.toLowerCase()} came from ${uniq[i]}?`, ans: vals[i] * 2, wrong: [vals[i], 100 - vals[i] * 2, vals[i] * 2 + 10, 25], fmt: v => v + '%',
+    ex: `The total is ${total}. ${vals[i]} ÷ ${total} = ${vals[i] / 50}, which is <b>${vals[i] * 2}%</b>.` });
+  const t = L === 1 ? pick(['diff', 'tot', 'more']) : pick(['diff', 'tot', 'more', 'mean']);
+  if (t === 'diff') return mk({ stem: `${tbl}What is the difference between the greatest and least values in the table?`, ans: mx - mn, wrong: [mx + mn, mx, mx - vals.find(v => v !== mx && v !== mn), total - mx],
+    ex: `Greatest: ${mx}. Least: ${mn}. Difference: ${mx} − ${mn} = <b>${mx - mn}</b>.` });
+  if (t === 'tot') return mk({ stem: `${tbl}What is the total number of ${c2.toLowerCase()} shown in the table?`, ans: total, wrong: [total - vals[0], total + 10, total - 10, mx * 4],
+    ex: `Add all four values: ${vals.join(' + ')} = <b>${total}</b>.` });
+  if (t === 'more') { let j; do j = R(0, 3); while (j === i || vals[j] === vals[i]); const [hi, lo] = vals[i] > vals[j] ? [i, j] : [j, i];
+    return mk({ stem: `${tbl}How many more ${c2.toLowerCase()} did ${uniq[hi]} have than ${uniq[lo]}?`, ans: vals[hi] - vals[lo], wrong: [vals[hi] + vals[lo], vals[hi], vals[lo], vals[hi] - vals[lo] + 2],
+      ex: `${uniq[hi]}: ${vals[hi]}. ${uniq[lo]}: ${vals[lo]}. ${vals[hi]} − ${vals[lo]} = <b>${vals[hi] - vals[lo]}</b>.` }); }
+  return mk({ stem: `${tbl}What is the mean (average) of the values in the table?`, ans: total / 4, wrong: [total, (mx + mn) / 2, total / 4 + 2, total / 4 - 2],
+    ex: `Total = ${total}. There are 4 values, so the mean is ${total} ÷ 4 = <b>${num(total / 4)}</b>.` });
+});
+
+G('median', ['ma'], 'D', [1, 2, 3], L => {
+  const n = L === 1 ? pick([5, 7]) : pick([5, 6, 7]);
+  let a; do a = Array.from({ length: n }, () => R(2, 40)); while (new Set(a).size < n);
+  const s = a.slice().sort((x, y) => x - y);
+  const t = L === 1 ? pick(['med', 'range']) : pick(['med', 'range', 'med']);
+  if (t === 'range') return mk({ stem: `What is the range of this data set?<div class="seq">${a.join(', ')}</div>`, ans: s[n - 1] - s[0], wrong: [s[n - 1], s[n - 1] + s[0], a[n - 1] - a[0], s[Math.floor(n / 2)]], neg: false,
+    ex: `Range = greatest − least = ${s[n - 1]} − ${s[0]} = <b>${s[n - 1] - s[0]}</b>.` });
+  const med = n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;
+  const unsortedMid = n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2;
+  return mk({ stem: `What is the median of this data set?<div class="seq">${a.join(', ')}</div>`, ans: med, wrong: [unsortedMid, rnd(a.reduce((x, y) => x + y, 0) / n, 1), s[n - 1] - s[0], med + 2],
+    ex: `First put the numbers in order: ${s.join(', ')}. ${n % 2 ? `The middle number is <b>${med}</b>.` : `The two middle numbers are ${s[n / 2 - 1]} and ${s[n / 2]}; their average is <b>${num(med)}</b>.`} (Don’t forget to sort first!)` });
+});
+
+G('placeValue', ['ma'], 'N', [1], () => {
+  if (Math.random() < .5) {
+    const N = R(10000, 99999), p = pick([100, 1000]); const ans = Math.round(N / p) * p;
+    return mk({ stem: `What is ${num(N)} rounded to the nearest ${p === 100 ? 'hundred' : 'thousand'}?`, ans, wrong: [Math.round(N / (p === 100 ? 1000 : 100)) * (p === 100 ? 1000 : 100), Math.floor(N / p) * p === ans ? Math.ceil(N / p) * p : Math.floor(N / p) * p, Math.round(N / 10) * 10, ans + p], step: p,
+      ex: `Look at the digit to the right of the ${p === 100 ? 'hundreds' : 'thousands'} place. ${(Math.floor(N / (p / 10)) % 10) >= 5 ? 'It is 5 or more, so round up' : 'It is less than 5, so round down'}: <b>${num(ans)}</b>.` });
+  }
+  const ds = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 5);
+  const N = +ds.join(''), pos = R(1, 4), d = ds[4 - pos], ans = d * 10 ** pos;
+  return mk({ stem: `What is the value of the digit ${d} in the number ${num(N)}?`, ans, wrong: [d, d * 10 ** (pos - 1), d * 10 ** (pos + 1), d * 10 ** (pos + 2)],
+    ex: `The ${d} is in the ${['ones', 'tens', 'hundreds', 'thousands', 'ten-thousands'][pos]} place, so its value is ${d} × ${num(10 ** pos)} = <b>${num(ans)}</b>.` });
+});
+
+G('expr', ['qr'], 'A', [1, 2, 3], L => {
+  const [A, B] = two(), n = R(2, 9), T = [];
+  T.push(() => mk({ stem: `${A} has ${X} stickers. ${B} has ${n} more than twice as many stickers as ${A}. Which expression represents the number of stickers ${B} has?`,
+    ans: `2${X} + ${n}`, wrong: [`2(${X} + ${n})`, `${n}${X} + 2`, `2${X} − ${n}`], sort: false,
+    ex: `“Twice as many as ${A}” is 2${X}. “${n} more than” that adds ${n}: <b>2${X} + ${n}</b>.` }));
+  T.push(() => mk({ stem: `${A} is <i>y</i> years old. ${B} is ${n} years younger than ${A}. Which expression shows ${B}’s age?`,
+    ans: `<i>y</i> − ${n}`, wrong: [`${n} − <i>y</i>`, `<i>y</i> + ${n}`, `${n}<i>y</i>`], sort: false,
+    ex: `Younger means subtract from ${A}’s age: <b><i>y</i> − ${n}</b>.` }));
+  T.push(() => mk({ stem: `Pencils come in boxes of ${n + 3}. Which expression shows the number of pencils in <i>b</i> boxes?`,
+    ans: `${n + 3}<i>b</i>`, wrong: [`<i>b</i> + ${n + 3}`, `<i>b</i> ÷ ${n + 3}`, `${n + 3} − <i>b</i>`], sort: false,
+    ex: `Each box has ${n + 3} pencils, so <i>b</i> boxes have ${n + 3} × <i>b</i> = <b>${n + 3}<i>b</i></b>.` }));
+  if (L > 1) {
+    const f = R(2, 5), r = R(2, 4);
+    T.push(() => mk({ stem: `A taxi charges $${f} plus $${r} per mile. Which expression gives the cost, in dollars, of a ride that is <i>m</i> miles long?`,
+      ans: `${f} + ${r}<i>m</i>`, wrong: [`${f + r}<i>m</i>`, `${f}<i>m</i> + ${r}`, `${r}(${f} + <i>m</i>)`], sort: false,
+      ex: `The $${f} is charged once; the $${r} is charged for each of the <i>m</i> miles: <b>${f} + ${r}<i>m</i></b>.` }));
+    T.push(() => mk({ stem: `${A} had <i>d</i> dollars, spent $${n} on a book, and then shared the remaining money equally with 2 friends so that all three had the same amount. How many dollars did each person get?`,
+      ans: `(<i>d</i> − ${n}) ÷ 3`, wrong: [`<i>d</i> − ${n} ÷ 3`, `3(<i>d</i> − ${n})`, `(<i>d</i> − ${n}) ÷ 2`], sort: false,
+      ex: `Money remaining: <i>d</i> − ${n}. It is split among 3 people (${A} and 2 friends), so each gets <b>(<i>d</i> − ${n}) ÷ 3</b>. The parentheses matter!` }));
+  }
+  if (L === 3) T.push(() => mk({ stem: `The width of a rectangle is <i>w</i>. Its length is ${n} less than three times the width. Which expression represents the perimeter of the rectangle?`,
+    ans: `8<i>w</i> − ${2 * n}`, wrong: [`4<i>w</i> − ${n}`, `8<i>w</i> − ${n}`, `3<i>w</i><sup>2</sup> − ${n}<i>w</i>`], sort: false,
+    ex: `Length = 3<i>w</i> − ${n}. Perimeter = 2(length + width) = 2(3<i>w</i> − ${n} + <i>w</i>) = 2(4<i>w</i> − ${n}) = <b>8<i>w</i> − ${2 * n}</b>.` }));
+  return pick(T)();
+});
+
+G('estimate', ['qr'], 'N', [1, 2], () => {
+  const ra = 10 * R(2, 9), rb = 10 * R(2, 9), a = ra + pick([-2, -1, 1, 2]), b = rb + pick([-2, -1, 1, 2]), ans = ra * rb;
+  return mk({ stem: `Which is closest to ${a} × ${b}?`, ans, wrong: [ans / 10, ans * 10, (ra + 10) * (rb + 10)],
+    ex: `Round each number to the nearest ten: ${a} ≈ ${ra} and ${b} ≈ ${rb}. ${ra} × ${rb} = <b>${num(ans)}</b>. (The exact answer is ${num(a * b)}.)` });
+});
+
+const NUMPROPS = [
+  { lv: [1, 2, 3], stem: `If <i>n</i> is an odd number, which of the following must be even?`, ans: '<i>n</i> + 1', wrong: ['2<i>n</i> + 1', '3<i>n</i>', '<i>n</i> + 2'], ex: 'Odd + 1 is always even. Try <i>n</i> = 3: 3 + 1 = 4 (even), while 2(3) + 1 = 7, 3(3) = 9, and 3 + 2 = 5 are odd.' },
+  { lv: [1, 2, 3], stem: `The product of two whole numbers is 0. Which statement must be true?`, ans: 'At least one of the numbers is 0.', wrong: ['Both numbers are 0.', 'The two numbers are equal.', 'One of the numbers is 1.'], ex: 'Any number times 0 is 0, so at least one factor must be 0 — but the other could be anything (for example, 0 × 7 = 0).' },
+  { lv: [1, 2], stem: `Which number is a multiple of both 6 and 8?`, ans: '48', wrong: ['14', '36', '32'], ex: '48 = 6 × 8 and 48 = 8 × 6. 36 is not a multiple of 8; 32 is not a multiple of 6; 14 is neither.' },
+  { lv: [2, 3], stem: `When a whole number is divided by 5, the remainder is 3. What is the remainder when twice that number is divided by 5?`, ans: '1', wrong: ['3', '6', '0'], ex: 'Try 8: 8 ÷ 5 has remainder 3. Twice 8 is 16, and 16 ÷ 5 has remainder <b>1</b>. (Doubling the remainder gives 6, which is one more than 5.)' },
+  { lv: [2, 3], stem: `If ${X} is a negative number, which of the following must be positive?`, ans: `${X}<sup>2</sup>`, wrong: [`${X}<sup>3</sup>`, `2${X}`, `${X} − 1`], ex: `A negative times a negative is positive, so ${X}<sup>2</sup> is positive. ${X}<sup>3</sup>, 2${X}, and ${X} − 1 are all negative.` },
+  { lv: [3], stem: `If 0 < ${X} < 1, which of the following has the greatest value?`, ans: `<span class="fr"><span>1</span><span>${X}</span></span>`, wrong: [X, `${X}<sup>2</sup>`, `${X}<sup>3</sup>`], ex: `Try ${X} = ½: 1/${X} = 2, ${X} = 0.5, ${X}<sup>2</sup> = 0.25, ${X}<sup>3</sup> = 0.125. For numbers between 0 and 1, powers get smaller but the reciprocal is greater than 1.` },
+  { lv: [1, 2], stem: `Which of these numbers is prime?`, ans: '29', wrong: ['27', '33', '39'], ex: '29 has no factors other than 1 and 29. 27 = 3 × 9, 33 = 3 × 11, and 39 = 3 × 13.' },
+  { lv: [2, 3], stem: `If <i>a</i> and <i>b</i> are positive numbers and <i>a</i> > <i>b</i>, which must be true?`, ans: '<i>a</i> − <i>b</i> > 0', wrong: ['<i>b</i> − <i>a</i> > 0', '<i>a</i> ÷ <i>b</i> < 1', '<i>a</i> + <i>b</i> < <i>a</i>'], ex: 'Subtracting a smaller number from a larger one gives a positive result.' }
+];
+G('numProps', ['qr'], 'N', [1, 2, 3], L => {
+  const p = pick(NUMPROPS.filter(p => p.lv.includes(L)));
+  return mk({ stem: p.stem, ans: p.ans, wrong: p.wrong, ex: p.ex, sort: false });
+});
+
+G('volume', ['ma'], 'G', [2, 3], L => {
+  if (L === 3 && Math.random() < .5) { const s = R(2, 6), V = s ** 3;
+    return mk({ stem: `A cube has a volume of ${V} cubic inches. What is its total surface area, in square inches?`, ans: 6 * s * s, wrong: [s * s, 4 * s * s, V, 6 * s],
+      ex: `The edge length is the cube root of ${V}: ${s} inches. Each face has area ${s} × ${s} = ${s * s}, and a cube has 6 faces: 6 × ${s * s} = <b>${6 * s * s}</b>.` }); }
+  const l = R(2, 10), w = R(2, 8), h = R(2, 6);
+  return mk({ stem: `A rectangular box is ${l} cm long, ${w} cm wide, and ${h} cm tall. What is its volume, in cubic centimeters?`, ans: l * w * h, wrong: [l * w, 2 * (l * w + l * h + w * h), l + w + h, l * w * h / 2],
+    ex: `Volume = length × width × height = ${l} × ${w} × ${h} = <b>${l * w * h}</b> cubic centimeters.` });
+});
+
+G('coord', ['ma'], 'G', [2, 3], L => {
+  if (L === 3 && Math.random() < .5) { const [p, q] = pick([[3, 4], [4, 3], [6, 8], [5, 12], [12, 5], [8, 6]]); const k = p + q > 10 ? 1 : R(1, 2);
+    const x1 = R(-4, 3), y1 = R(-4, 3), dx = p * k, dy = q * k, x2 = x1 + dx, y2 = y1 + dy, d = Math.sqrt(dx * dx + dy * dy);
+    return mk({ stem: `What is the distance between the points (${num(x1)}, ${num(y1)}) and (${num(x2)}, ${num(y2)})?`, ans: d, wrong: [dx + dy, d + 1, Math.abs(dx - dy) || d + 2, dx * dy],
+      ex: `The horizontal change is ${dx} and the vertical change is ${dy}. These are legs of a right triangle: √(${dx}<sup>2</sup> + ${dy}<sup>2</sup>) = √${d * d} = <b>${d}</b>.` }); }
+  const x1 = R(-6, 6), y1 = R(-6, 6), x2 = x1 + 2 * R(-5, 5), y2 = y1 + 2 * R(1, 5), mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+  const P = (a, b) => `(${num(a)}, ${num(b)})`;
+  return mk({ stem: `What is the midpoint of the segment joining (${num(x1)}, ${num(y1)}) and (${num(x2)}, ${num(y2)})?`, ans: P(mx, my),
+    wrong: [P(x1 + x2, y1 + y2), P((x2 - x1) / 2, (y2 - y1) / 2), P(my, mx), P(mx + 1, my - 1)], sort: false,
+    ex: `Average the coordinates: ${X} = (${num(x1)} + ${paren(x2)}) ÷ 2 = ${num(mx)}, <i>y</i> = (${num(y1)} + ${paren(y2)}) ÷ 2 = ${num(my)}. Midpoint: <b>${P(mx, my)}</b>.` });
+});
+
+G('age', ['qr'], 'A', [3], () => {
+  const [A, B] = two(), b = R(4, 12), m = pick([3, 4]);
+  // A = m·b now; in t years A = 2(B): m·b + t = 2(b + t) → t = (m − 2)b
+  const t = (m - 2) * b;
+  return mk({ stem: `${A} is ${m} times as old as ${B}. In ${t} years, ${A} will be twice as old as ${B}. How old is ${B} now?`, ans: b, wrong: [m * b, t * 2, b + t, b * 2 + 1],
+    ex: `Let ${B}’s age be <i>b</i>, so ${A} is ${m}<i>b</i>. In ${t} years: ${m}<i>b</i> + ${t} = 2(<i>b</i> + ${t}). Then ${m}<i>b</i> + ${t} = 2<i>b</i> + ${2 * t}, so ${m - 2}<i>b</i> = ${t} and <i>b</i> = <b>${b}</b>.` });
+});
+
+// ---------- Quantitative Comparison (Middle & Upper) ----------
+const QC_CHOICES = ['The quantity in Column A is greater.', 'The quantity in Column B is greater.', 'The two quantities are equal.', 'The relationship cannot be determined from the information given.'];
+function mkQC(cond, A, B, rel, ex) {
+  const stem = `${cond ? `<div class="qc-cond">${cond}</div>` : ''}<div class="qc-grid"><div class="qc-col"><div class="qc-h">Column A</div><div class="qc-v"><span>${A}</span></div></div><div class="qc-col"><div class="qc-h">Column B</div><div class="qc-v"><span>${B}</span></div></div></div>`;
+  return { stem, choices: QC_CHOICES, answer: rel, explain: ex, qc: true };
+}
+const relOf = (a, b) => Math.abs(a - b) < 1e-9 ? 2 : a > b ? 0 : 1;
+const REL_TXT = ['Column A is greater', 'Column B is greater', 'the quantities are equal'];
+
+const QC_CONDS = [
+  { t: `${X} > 1`, v: [2, 3, 1.5, 10, 1.1, 100] },
+  { t: `0 < ${X} < 1`, v: [0.5, 0.25, 0.1, 0.75, 0.9, 0.99, 0.01] },
+  { t: `${X} < 0`, v: [-1, -2, -0.5, -3, -0.25, -10] },
+  { t: `${X} is a positive integer.`, v: [1, 2, 3, 4, 5, 10] },
+  { t: `${X} is an integer and −2 ≤ ${X} ≤ 2.`, v: [-2, -1, 0, 1, 2] },
+  { t: `${X} > 0`, v: [1, 2, 0.5, 3, 0.25, 10, 0.1] },
+  { t: `−1 < ${X} < 0`, v: [-0.5, -0.25, -0.75, -0.9, -0.1] }
+];
+const QC_EXPRS = [
+  { h: X, f: x => x }, { h: `${X}<sup>2</sup>`, f: x => x * x }, { h: `${X}<sup>3</sup>`, f: x => x ** 3 }, { h: `2${X}`, f: x => 2 * x },
+  { h: `${X} + 1`, f: x => x + 1 }, { h: fh(1, X), f: x => 1 / x, nz: true }, { h: `−${X}`, f: x => -x }, { h: fh(X, 2), f: x => x / 2 },
+  { h: '1', f: () => 1, c: true }, { h: '0', f: () => 0, c: true }
+];
+function qcVar() {
+  const C = pick(QC_CONDS);
+  let A, B;
+  do { A = pick(QC_EXPRS); B = pick(QC_EXPRS); } while (A === B || (A.c && B.c) || ((A.nz || B.nz) && C.v.includes(0)));
+  if (Math.random() < .5) [A, B] = [B, A];
+  const rels = C.v.map(x => relOf(A.f(x), B.f(x)));
+  const uniq = [...new Set(rels)];
+  const show = x => `when ${X} = ${num(x)}, Column A = ${num(A.f(x))} and Column B = ${num(B.f(x))}`;
+  let rel, ex;
+  if (uniq.length === 1) {
+    rel = uniq[0];
+    ex = `Test a few values that fit “${C.t.replace(/\.$/, '')}”: ${show(C.v[0])}; ${show(C.v[1])}. Large, small, and in-between values all give the same result, so <b>${REL_TXT[rel]}</b>.`;
+  } else {
+    rel = 3; const i = 0, j = rels.findIndex(r => r !== rels[0]);
+    ex = `Try different kinds of numbers allowed by “${C.t.replace(/\.$/, '')}”: ${show(C.v[i])} (${REL_TXT[rels[i]]}), but ${show(C.v[j])} (${REL_TXT[rels[j]]}). Because the relationship changes, it <b>cannot be determined</b>. Tip: always try 0, 1, negatives, and fractions when they are allowed.`;
+  }
+  return mkQC(C.t, A.h, B.h, rel, ex);
+}
+function qcNum() {
+  const t = R(0, 9);
+  let A, B, a, b, ex;
+  if (t === 0) { const [p, q, r, s] = pick([[2, 5, 5, 2], [3, 4, 4, 3], [2, 4, 4, 2], [2, 3, 3, 2], [10, 2, 2, 10], [2, 6, 6, 2]]); A = `${p}<sup>${q}</sup>`; B = `${r}<sup>${s}</sup>`; a = p ** q; b = r ** s; ex = `${A} = ${num(a)} and ${B} = ${num(b)}.`; }
+  else if (t === 1) { const p = pick([20, 25, 40, 50, 60, 80]), q = pick([20, 30, 40, 50, 75, 90]); const same = Math.random() < .6; const p2 = same ? q : q + 5;
+    A = `${p}% of ${q}`; B = `${p2}% of ${p}`; a = p * q / 100; b = p2 * p / 100; ex = `${A} = ${num(a)} and ${B} = ${num(b)}.${same ? ' (Fun fact: <i>a</i>% of <i>b</i> always equals <i>b</i>% of <i>a</i>.)' : ''}`; }
+  else if (t === 2) { const [n, d] = pick([[1, 3], [2, 3], [1, 6], [5, 6], [1, 7], [3, 8], [5, 8], [4, 9], [1, 9], [7, 11]]); const dec = Math.floor(n / d * 100) / 100 + pick([0, 0, .01]);
+    A = fh(n, d); B = num(rnd(dec, 2)); a = n / d; b = rnd(dec, 2); if (Math.random() < .5) [A, B, a, b] = [B, A, b, a]; ex = `${fh(n, d)} = ${(n / d).toFixed(4)}…, which is compared with ${num(rnd(dec, 2))}.`; }
+  else if (t === 3) { const [p, q, h] = pick([[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17]]); A = `√(${p}<sup>2</sup> + ${q}<sup>2</sup>)`; B = `${p} + ${q}`; a = h; b = p + q; if (Math.random() < .5) [A, B, a, b] = [B, A, b, a]; ex = `√(${p * p} + ${q * q}) = √${h * h} = ${h}, while ${p} + ${q} = ${p + q}. Square roots do not “distribute” over addition.`; }
+  else if (t === 4) { let tx; [A, B, a, b, tx] = pick([['π', '3.14', Math.PI, 3.14, 'π ≈ 3.14159…, which is a little more than 3.14.'], [fh(22, 7), 'π', 22 / 7, Math.PI, `π ≈ 3.14159…, while ${fh(22, 7)} ≈ 3.142857…, so ${fh(22, 7)} is slightly larger.`], ['π', '3.2', Math.PI, 3.2, 'π ≈ 3.14159…, which is less than 3.2.']]); ex = tx; }
+  else if (t === 5) { const s = R(4, 12); A = `The area of a square with side ${s}`; B = `The area of a rectangle with sides ${s - 1} and ${s + 1}`; a = s * s; b = (s - 1) * (s + 1); ex = `Square: ${s} × ${s} = ${a}. Rectangle: ${s - 1} × ${s + 1} = ${b}.`; }
+  else if (t === 6) { const h = R(2, 9); const v = pick([0, 1, 1]); A = `The number of minutes in ${h} hours`; B = v ? `The number of seconds in ${h} minutes` : `The number of hours in ${h * 2 + 1} days`; a = 60 * h; b = v ? 60 * h : 24 * (h * 2 + 1); ex = `Column A = ${h} × 60 = ${a}. Column B = ${b}.`; }
+  else if (t === 7) { let s; do s = Array.from({ length: 5 }, () => R(1, 20)); while (new Set(s).size < 5); const sum = s.reduce((x, y) => x + y, 0), srt = s.slice().sort((x, y) => x - y);
+    A = `The mean of ${s.join(', ')}`; B = `The median of ${s.join(', ')}`; a = sum / 5; b = srt[2]; ex = `Mean = ${sum} ÷ 5 = ${num(a)}. Sorted: ${srt.join(', ')}, so the median is ${b}.`; }
+  else if (t === 8) { const k = R(2, 5); A = `(−2)<sup>${k}</sup>`; B = `−2<sup>${k}</sup>`; a = (-2) ** k; b = -(2 ** k); ex = `(−2)<sup>${k}</sup> = ${num(a)} (the negative is inside the parentheses), while −2<sup>${k}</sup> = −(2<sup>${k}</sup>) = ${num(b)}.`; }
+  else { let p, q, r; do { p = R(1, 5); q = p + R(1, 4); r = q + R(1, 5); } while (gcd(p, q) > 1 || gcd(q, r) > 1 || gcd(p, r) > 1 || gcd(p, r + 1) > 1); const eq = Math.random() < .5; A = `${fh(p, q)} × ${fh(q, r)}`; B = eq ? fh(p, r) : fh(p, r + 1); a = p / r; b = eq ? p / r : p / (r + 1); ex = `The ${q}s cancel: ${fh(p, q)} × ${fh(q, r)} = ${fh(p, r)}${eq ? '' : `, which is greater than ${fh(p, r + 1)}`}.`; }
+  const rel = relOf(a, b);
+  return mkQC('', A, B, rel, ex + ` So <b>${REL_TXT[rel]}</b>. (With no unknowns, the answer can never be “cannot be determined.”)`);
+}
+const QC_TWO = [
+  [`${X} + <i>y</i> = 12 and ${X} − <i>y</i> = 4`, X, '8', 2, `Add the equations: 2${X} = 16, so ${X} = 8. The quantities are equal.`],
+  ['<i>a</i> > <i>b</i> > 0', fh('<i>a</i>', '<i>b</i>'), fh('<i>b</i>', '<i>a</i>'), 0, 'Since <i>a</i> > <i>b</i> > 0, <i>a</i>/<i>b</i> is greater than 1 and <i>b</i>/<i>a</i> is less than 1.'],
+  [`${X} and <i>y</i> are positive integers and ${X} + <i>y</i> = 10.`, X, '<i>y</i>', 3, `${X} could be 7 and <i>y</i> 3 (A greater), or ${X} = 2 and <i>y</i> = 8 (B greater). It cannot be determined.`],
+  [`3${X} = 2<i>y</i> and ${X} > 0`, X, '<i>y</i>', 1, `<i>y</i> = 1.5${X}, which is greater than ${X} when ${X} is positive. (Try ${X} = 2: <i>y</i> = 3.)`],
+  ['<i>n</i> is a positive integer.', fh('<i>n</i>', '<i>n</i> + 1'), fh('<i>n</i> + 1', '<i>n</i> + 2'), 1, 'Try <i>n</i> = 1: ½ vs ⅔. Try <i>n</i> = 2: ⅔ vs ¾. The fractions keep getting closer to 1, so Column B is always greater.'],
+  [`The average of ${X}, <i>y</i>, and <i>z</i> is 10.`, `${X} + <i>y</i> + <i>z</i>`, '30', 2, 'If three numbers average 10, their sum is 3 × 10 = 30.'],
+  [`${X}<sup>2</sup> = 25`, X, '5', 3, `${X} could be 5 or −5, so the relationship cannot be determined.`],
+  ['A rectangle has a perimeter of 20.', 'The area of the rectangle', '25', 3, 'A 5 × 5 square has area 25 (equal), but a 9 × 1 rectangle has area 9 (B greater). It cannot be determined.'],
+  ['<i>p</i> is a prime number greater than 2.', 'The remainder when <i>p</i> is divided by 2', '1', 2, 'Every prime greater than 2 is odd, so the remainder is always 1.'],
+  ['0 < <i>a</i> < <i>b</i>', 'The average of <i>a</i> and <i>b</i>', '<i>b</i>', 1, 'The average of two numbers lies between them, so it is less than the larger number <i>b</i>.'],
+  ['A price is increased by 10%, and then the new price is decreased by 10%.', 'The final price', 'The original price', 1, '$100 → $110 → $99. The final price is always 99% of the original.'],
+  [`${X} > 0`, `(${X} + 1)<sup>2</sup>`, `${X}<sup>2</sup> + 1`, 0, `(${X} + 1)<sup>2</sup> = ${X}<sup>2</sup> + 2${X} + 1, which is 2${X} more than ${X}<sup>2</sup> + 1, and 2${X} > 0.`],
+  [`${X} < <i>y</i>`, `${X} − <i>y</i>`, '0', 1, `Subtracting a larger number from a smaller one always gives a negative result.`],
+  ['A triangle has angles measuring 50° and 60°.', 'The measure of the third angle', '70°', 2, '180 − 50 − 60 = 70.'],
+  ['Circle P has radius 3. Square Q has side 6.', 'The area of circle P', 'The area of square Q', 1, 'Circle: π × 3² = 9π ≈ 28.3. Square: 6 × 6 = 36.']
+];
+function qcTwo() { const [c, A, B, r, ex] = pick(QC_TWO); return mkQC(c, A, B, r, ex); }
+const QC_GENS = [qcVar, qcVar, qcNum, qcNum, qcTwo];
+
+</script>
+<script>
+// ================= Config =================
+const LEVELS = {
+  1: { name: 'Lower Level', short: 'Lower', grades: 'Applying to grades 5–6' },
+  2: { name: 'Middle Level', short: 'Middle', grades: 'Applying to grades 7–8' },
+  3: { name: 'Upper Level', short: 'Upper', grades: 'Applying to grades 9–12' }
+};
+const STRANDS = Object.values(ST);
+const SECTIONS = {
+  verbal: { name: 'Verbal Reasoning', ic: 'Aa', c: 'verbal', desc: 'Synonyms and sentence completions that test vocabulary and word sense.',
+    full: { 1: 34, 2: 40, 3: 40 }, min: { 1: 20, 2: 20, 3: 20 }, tags: ['Synonyms', 'Sentence Completion'],
+    focus: () => [['all', 'Both types'], ['syn', 'Synonyms'], ['sc', 'Sentence Completion']] },
+  quant: { name: 'Quantitative Reasoning', ic: '?', c: 'quant', desc: 'Math reasoning: word problems, number sense, and (Middle/Upper) quantitative comparisons.',
+    full: { 1: 38, 2: 37, 3: 37 }, min: { 1: 35, 2: 35, 3: 35 }, tags: ['Quantitative Reasoning', 'Quantitative Comparison'],
+    focus: L => L > 1 ? [['all', 'Both types'], ['qr', 'Word Problems'], ['qc', 'Quantitative Comparison']] : null },
+  reading: { name: 'Reading Comprehension', ic: '¶', c: 'reading', desc: 'Read passages — science, history, fiction, poetry — and answer questions about them.',
+    full: { 1: 25, 2: 36, 3: 36 }, min: { 1: 25, 2: 35, 3: 35 }, tags: ['Reading Comprehension'], focus: () => null },
+  math: { name: 'Mathematics Achievement', ic: 'π', c: 'math', desc: 'Direct math skills: arithmetic, fractions, algebra, geometry, and data.',
+    full: { 1: 30, 2: 47, 3: 47 }, min: { 1: 30, 2: 40, 3: 40 }, tags: STRANDS,
+    focus: () => [['all', 'All topics']].concat(STRANDS.map(s => [s, s])) }
+};
+const TYPE_INFO = {
+  syn: { label: 'Synonyms', instr: 'Choose the word whose meaning is closest to the word in capital letters.' },
+  sc: { label: 'Sentence Completion', instr: 'Choose the word or pair of words that best completes the sentence.' },
+  rc: { label: 'Reading Comprehension', instr: 'Read the passage, then choose the best answer to the question.' },
+  qr: { label: 'Quantitative Reasoning', instr: 'Choose the best answer.' },
+  qc: { label: 'Quantitative Comparison', instr: 'Compare the quantity in Column A with the quantity in Column B. Use any information given above the columns.' },
+  ma: { label: 'Mathematics Achievement', instr: 'Choose the best answer.' }
+};
+const TIPS = [
+  ['No guessing penalty', 'The ISEE does not take off points for wrong answers. Never leave a question blank — eliminate what you can and make your best guess.'],
+  ['Contrast clues', 'In sentence completions, words like <i>although</i>, <i>despite</i>, and <i>unlike</i> signal that the blank means the opposite of a nearby idea.'],
+  ['Try special numbers', 'In quantitative comparisons with a variable, test 0, 1, a negative, and a fraction. If different values give different results, the answer is D.'],
+  ['No variables? Never D', 'If a quantitative comparison has only numbers in both columns, you can always compute them — so the answer can never be “cannot be determined.”'],
+  ['Word roots', 'Break unfamiliar words apart: <i>bene</i> = good, <i>mal</i> = bad, <i>loqu</i> = speak, <i>chron</i> = time. Roots help you guess meanings.'],
+  ['Find it in the text', 'For reading questions, the right answer is supported by the passage. If you can’t point to the evidence, be suspicious of that choice.'],
+  ['Plug in the answers', 'On tough algebra problems, try substituting the answer choices back into the question — start with the middle value.'],
+  ['Watch the clock', 'Verbal Reasoning moves fast — about 30 seconds per question. Don’t get stuck; skip and come back.'],
+  ['Read every choice', 'Even if choice A looks right, read all four. ISEE distractors are designed to look tempting.'],
+  ['Estimate first', 'Before calculating, estimate. If your estimate is 1,500, you can rule out 150 and 15,000 instantly.']
+];
+
+// ================= Storage =================
+const KEY = 'isee-practice-v1';
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') return Object.assign(def(), s); } catch (e) {} return def(); }
+function def() { return { level: 2, name: '', hist: [], stats: {}, words: {}, days: [], essay: '', theme: '' }; }
+function storedSize() { try { const s = localStorage.getItem(KEY); return s ? Math.max(1, Math.round(s.length / 1024)) : 0; } catch (e) { return 0; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+let store = load();
+
+function today() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+function markDay() { const t = today(); if (!store.days.includes(t)) { store.days.push(t); store.days = store.days.slice(-400); } }
+function streak() {
+  const set = new Set(store.days); let n = 0; const d = new Date();
+  if (!set.has(today())) d.setDate(d.getDate() - 1);
+  for (;;) { const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; if (!set.has(k)) break; n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function record(q, ok) {
+  const L = q.lv || store.level; const s = store.stats[L] = store.stats[L] || {};
+  const t = s[q.tag] = s[q.tag] || { c: 0, t: 0 }; t.t++; if (ok) t.c++;
+  if (q.type === 'syn') {
+    const w = store.words[q.key];
+    if (!ok) store.words[q.key] = { m: q.meaning, n: (w ? w.n : 0) + 1, lv: L };
+    else if (w) { w.n--; if (w.n <= 0) delete store.words[q.key]; }
+  }
+  markDay();
+}
+function tagStats(L, tags) { const s = store.stats[L] || {}; let c = 0, t = 0; for (const g of tags) if (s[g]) { c += s[g].c; t += s[g].t; } return { c, t }; }
+
+// ================= Question building =================
+const SYN = []; for (const lv in SYN_RAW) for (const line of SYN_RAW[lv].trim().split('\n')) { const [w, a, ...d] = line.trim().split('|'); SYN.push({ lv: +lv, w, a, d }); }
+const SC = []; for (const lv in SC_RAW) for (const [s, a, d1, d2, d3, ex] of SC_RAW[lv]) SC.push({ lv: +lv, s, a, d: [d1, d2, d3], ex });
+const SYN_TIPS = ['Try the word in a sentence, then swap in each choice.', 'Watch for look-alike words — they are common traps.', 'Decide if the word is positive or negative to rule out choices.', 'Think about the word’s root or prefix.'];
+
+function levelPool(items, L) {
+  const exact = shuffle(items.filter(i => i.lv === L));
+  const near = shuffle(items.filter(i => i.lv === (L === 1 ? 2 : L - 1)));
+  return exact.concat(near);
+}
+function mcq(base, correct, wrongs) {
+  const opts = shuffle([correct, ...wrongs]);
+  return Object.assign(base, { choices: opts, answer: opts.indexOf(correct) });
+}
+function synQ(it, L) {
+  return mcq({ type: 'syn', tag: 'Synonyms', lv: L, key: it.w, meaning: it.a, stem: `<span class="cap">${it.w}</span>`,
+    explain: `<b>${it.w}</b> means <b>${it.a}</b>. ${pick(SYN_TIPS)}` }, it.a, it.d);
+}
+function scQ(it, L) {
+  return mcq({ type: 'sc', tag: 'Sentence Completion', lv: L, stem: it.s.replace(/___/g, '<span class="blank"></span>'), explain: it.ex }, it.a, it.d);
+}
+function rcQs(P, L) {
+  return P.qs.map(([kind, q, a, w1, w2, w3, ex]) => mcq({ type: 'rc', tag: 'Reading Comprehension', lv: L, kind, passage: P, stem: q, explain: ex }, a, [w1, w2, w3]));
+}
+function genOne(fn, L) {
+  for (let t = 0; t < 30; t++) {
+    let q = null; try { q = fn(L); } catch (e) { console.error(e); }
+    if (q && q.choices.length === 4 && q.answer >= 0 && new Set(q.choices).size === 4) return q;
+  }
+  return null;
+}
+function genMany(gens, n, L, decorate) {
+  const out = [], seen = new Set(); let order = [];
+  for (let tries = 0; out.length < n && tries < n * 12; tries++) {
+    if (!order.length) order = shuffle(gens);
+    const g = order.pop(); const q = genOne(g.fn || g, L);
+    if (!q || seen.has(q.stem)) continue;
+    seen.add(q.stem); out.push(decorate(q, g));
+  }
+  return out;
+}
+function buildQuestions(sec, focus, len, L) {
+  const S = SECTIONS[sec]; const full = S.full[L];
+  const n = len === 'short' ? 10 : len === 'medium' ? 20 : full;
+  if (sec === 'verbal') {
+    const nSyn = focus === 'syn' ? n : focus === 'sc' ? 0 : Math.ceil(n / 2), nSc = n - nSyn;
+    // Words missed before come back first (up to a third of the synonyms).
+    const missed = shuffle(SYN.filter(s => store.words[s.w])).slice(0, Math.ceil(nSyn / 3));
+    const synPool = missed.concat(levelPool(SYN, L).filter(s => !missed.includes(s)));
+    const scPool = levelPool(SC, L);
+    return synPool.slice(0, nSyn).map(it => synQ(it, L)).concat(scPool.slice(0, nSc).map(it => scQ(it, L)));
+  }
+  if (sec === 'quant') {
+    const nQc = L === 1 ? 0 : focus === 'qc' ? n : focus === 'qr' ? 0 : Math.round(n * .45);
+    const qr = genMany(GENS.filter(g => g.secs.includes('qr') && g.lv.includes(L)), n - nQc, L, q => Object.assign(q, { type: 'qr', tag: 'Quantitative Reasoning', lv: L }));
+    const qc = genMany(QC_GENS, nQc, L, q => Object.assign(q, { type: 'qc', tag: 'Quantitative Comparison', lv: L }));
+    return qr.concat(qc);
+  }
+  if (sec === 'math') {
+    const gens = GENS.filter(g => g.secs.includes('ma') && g.lv.includes(L) && (focus === 'all' || !focus || g.strand === focus));
+    return genMany(gens, n, L, (q, g) => Object.assign(q, { type: 'ma', tag: g.strand, lv: L }));
+  }
+  if (sec === 'reading') {
+    const pool = levelPool(PASSAGES, L);
+    const want = len === 'short' ? 2 : len === 'medium' ? 4 : 99;
+    let qs = [], used = 0;
+    for (const P of pool) { if (used >= want || (len === 'full' && qs.length >= full)) break; qs = qs.concat(rcQs(P, L)); used++; }
+    return qs;
+  }
+}
+function buildMixed(L) {
+  const v1 = levelPool(SYN, L).slice(0, 3).map(i => synQ(i, L)), v2 = levelPool(SC, L).slice(0, 3).map(i => scQ(i, L));
+  const q = buildQuestions('quant', 'all', 'short', L).slice(0, 4);
+  const P = levelPool(PASSAGES, L)[0]; const r = rcQs(P, L).slice(0, 4);
+  const m = buildQuestions('math', 'all', 'short', L).slice(0, 4);
+  return v1.concat(v2, q, r, m);
+}
+
+// ================= State =================
+let view = 'home', setup = null, session = null, timerId = null, reviewFilter = 'missed', lastResult = null, editingName = false;
+let essayState = { prompt: null, left: 30 * 60, running: false, id: null };
+const app = document.getElementById('app');
+
+function go(v) { if (session && !session.done && v !== 'quiz') return confirmExit(() => { endSession(); go(v); }); view = v; render(); window.scrollTo(0, 0); }
+function render() {
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === (view === 'setup' || view === 'quiz' || view === 'results' ? 'home' : view)));
+  document.getElementById('lvlPill').innerHTML = `<span class="dot"></span>${LEVELS[store.level].name}`;
+  const r = { home: renderHome, setup: renderSetup, quiz: renderQuiz, results: renderResults, progress: renderProgress, tips: renderTips, essay: renderEssay }[view];
+  app.innerHTML = `<div class="view-enter">${r()}</div>`;
+  if (view === 'essay') bindEssay();
+  if (view === 'home' && editingName) { const i = document.getElementById('nameInput'); if (i) { i.focus(); i.select(); } }
+}
+const pct = (c, t) => t ? Math.round(c / t * 100) : 0;
+const accColor = p => p >= 80 ? 'var(--good)' : p >= 60 ? 'var(--warn)' : 'var(--bad)';
+const fmtClock = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// ================= Home =================
+function renderHome() {
+  const L = store.level, total = store.hist.reduce((a, h) => a + h.n, 0);
+  const all = Object.values(store.stats[L] || {}).reduce((a, s) => ({ c: a.c + s.c, t: a.t + s.t }), { c: 0, t: 0 });
+  const tip = TIPS[Math.floor(Date.now() / 864e5) % TIPS.length];
+  const nameHtml = editingName || !store.name
+    ? `<input id="nameInput" class="name-input" placeholder="your name" value="${esc(store.name)}" maxlength="24" data-act-input="name">`
+    : `<button class="name-edit" data-act="edit-name" title="Change name">${esc(store.name)}</button>`;
+  const secCard = id => { const S = SECTIONS[id]; const st = tagStats(L, S.tags); const p = pct(st.c, st.t);
+    return `<button class="card" style="--c:var(--c-${S.c})" data-act="open" data-v="${id}"><div class="ic">${S.ic}</div><div style="flex:1">
+      <h3>${S.name}</h3><p>${S.desc}</p>
+      <div class="meta"><span class="chip c">${S.full[L]} questions · ${S.min[L]} min</span>${st.t ? `<span class="chip">${p}% correct · ${st.t} answered</span>` : '<span class="chip">Not started yet</span>'}</div>
+      ${st.t ? `<div class="minibar"><i style="width:${p}%"></i></div>` : ''}</div></button>`; };
+  return `
+  <section class="hero">
+    <div class="hero-card"><div class="blob"></div>
+      <h1>Hi, ${nameHtml}!</h1>
+      <p>Pick your test level, then choose a section to practice. Every math question is freshly generated, so you’ll never run out.</p>
+      <div class="levels">${[1, 2, 3].map(l => `<button class="level-btn ${l === L ? 'on' : ''}" data-act="level" data-v="${l}"><b>${LEVELS[l].name}</b><span>${LEVELS[l].grades}</span></button>`).join('')}</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="k">Day streak</div><div class="v">${streak()}</div><div class="s">${streak() ? 'Keep it going!' : 'Practice today to start'}</div></div>
+      <div class="stat"><div class="k">Questions</div><div class="v">${total}</div><div class="s">in finished sets</div></div>
+      <div class="stat"><div class="k">Accuracy</div><div class="v" style="color:${all.t ? accColor(pct(all.c, all.t)) : 'inherit'}">${all.t ? pct(all.c, all.t) + '%' : '—'}</div><div class="s">${LEVELS[L].short} level</div></div>
+      <div class="tip-card"><div class="bulb">!</div><div><b>${tip[0]}.</b> ${tip[1]}</div></div>
+    </div>
+  </section>
+  <div class="sec-title"><h2>Test sections</h2><span>${LEVELS[L].name} format</span></div>
+  <div class="grid">${['verbal', 'quant', 'reading', 'math'].map(secCard).join('')}</div>
+  <div class="grid small">
+    <button class="card" style="--c:var(--c-mixed)" data-act="mixed"><div class="ic">✦</div><div><h3>Quick Mixed Review</h3><p>About 20 questions from every section with instant feedback. Great for a 15-minute warm-up.</p></div></button>
+    <button class="card" style="--c:var(--c-essay)" data-act="go" data-v="essay"><div class="ic">✎</div><div><h3>Essay Practice</h3><p>A timed 30-minute writing prompt, like the ISEE’s unscored essay that schools read.</p></div></button>
+  </div>`;
+}
+
+// ================= Setup =================
+function openSetup(sec) {
+  const F = SECTIONS[sec].focus(store.level);
+  setup = { sec, focus: F ? F[0][0] : 'all', mode: 'practice', len: 'short' };
+  view = 'setup'; render(); window.scrollTo(0, 0);
+}
+function renderSetup() {
+  const S = SECTIONS[setup.sec], L = store.level, F = S.focus(L);
+  const lens = setup.sec === 'reading'
+    ? [['short', '2 passages'], ['medium', '4 passages'], ['full', `Full section (~${S.full[L]} q)`]]
+    : [['short', '10 questions'], ['medium', '20 questions'], ['full', `Full section (${S.full[L]})`]];
+  const notes = {
+    verbal: `On the real ${LEVELS[L].name} test: ${S.full[L]} questions in ${S.min[L]} minutes — synonyms first, then sentence completions. That’s about ${Math.round(S.min[L] * 60 / S.full[L])} seconds per question!`,
+    quant: L === 1 ? `On the real Lower Level test: 38 word-problem questions in 35 minutes. Calculators are not allowed — keep scratch paper handy.` : `On the real ${LEVELS[L].name} test: ${S.full[L]} questions in ${S.min[L]} minutes. Word problems come first, followed by quantitative comparisons. No calculators.`,
+    reading: `On the real ${LEVELS[L].name} test: ${S.full[L]} questions in ${S.min[L]} minutes, spread across several passages.`,
+    math: `On the real ${LEVELS[L].name} test: ${S.full[L]} questions in ${S.min[L]} minutes. No calculators — use scratch paper.`
+  };
+  return `<button class="back" data-act="go" data-v="home">← All sections</button>
+  <div class="setup" style="--c:var(--c-${S.c})">
+    <div class="setup-head"><div class="ic">${S.ic}</div><div><h1>${S.name}</h1><p>${LEVELS[L].name} · ${S.desc}</p></div></div>
+    <div class="setup-body">
+      ${F ? `<div class="field"><label>Focus</label><div class="seg">${F.map(([v, t]) => `<button class="${setup.focus === v ? 'on' : ''}" data-act="set" data-k="focus" data-v="${esc(v)}">${t}</button>`).join('')}</div></div>` : ''}
+      <div class="field"><label>Mode</label><div class="modes">
+        <button class="mode ${setup.mode === 'practice' ? 'on' : ''}" data-act="set" data-k="mode" data-v="practice"><b>Practice</b><span>See if you’re right and read an explanation after every question. No time limit.</span></button>
+        <button class="mode ${setup.mode === 'timed' ? 'on' : ''}" data-act="set" data-k="mode" data-v="timed"><b>Timed test</b><span>Real test pacing. Skip, flag, and review; results at the end.</span></button>
+      </div></div>
+      <div class="field"><label>Length</label><div class="seg">${lens.map(([v, t]) => `<button class="${setup.len === v ? 'on' : ''}" data-act="set" data-k="len" data-v="${v}">${t}</button>`).join('')}</div></div>
+      <div class="fmt-note">${notes[setup.sec]}</div>
+      <div><button class="btn c big" data-act="start">Start ${setup.mode === 'timed' ? 'timed test' : 'practice'} →</button></div>
+    </div>
+  </div>`;
+}
+
+// ================= Session =================
+function startSession(qs, opts) {
+  stopTimer();
+  const S = SECTIONS[opts.sec];
+  let limit = null;
+  if (opts.mode === 'timed' && S) limit = Math.round(S.min[opts.L] * 60 * qs.length / S.full[opts.L]);
+  session = { qs, sec: opts.sec, title: opts.title || (S ? S.name : 'Mixed Review'), c: S ? S.c : 'mixed', L: opts.L, mode: opts.mode, i: 0,
+    ans: Array(qs.length).fill(null), flags: Array(qs.length).fill(false), start: Date.now(), limit, done: false };
+  view = 'quiz'; render(); window.scrollTo(0, 0); startTimer();
+}
+function startTimer() {
+  timerId = setInterval(() => {
+    if (!session || session.done) return stopTimer();
+    const el = document.getElementById('timer'); const used = (Date.now() - session.start) / 1000;
+    if (session.limit) {
+      const left = session.limit - used;
+      if (el) { el.textContent = fmtClock(left); el.classList.toggle('low', left < 60); }
+      if (left <= 0) { toast('Time’s up! Here are your results.'); finish(); }
+    } else if (el) el.textContent = fmtClock(used);
+  }, 500);
+}
+function stopTimer() { if (timerId) clearInterval(timerId); timerId = null; }
+function endSession() { stopTimer(); session = null; }
+
+function renderPassage(P, qi) {
+  const body = P.kind === 'poem'
+    ? P.text.split(/\n\s*\n/).map(st => `<div class="poem">${st}</div>`).join('')
+    : P.text.split(/\n\s*\n/).map((p, i) => `<p><span class="pn">${i + 1}</span>${p}</p>`).join('');
+  return `<aside class="passage" id="passage"><h3>${P.title}</h3>${body}</aside>`;
+}
+function choiceHtml(q, i, state) {
+  return `<button class="choice ${state}" data-act="choose" data-i="${i}" ${session && session.mode === 'practice' && session.ans[session.i] != null ? 'disabled' : ''}><span class="letter">${'ABCD'[i]}</span><span>${q.choices[i]}</span></button>`;
+}
+function renderQuiz() {
+  const s = session, q = s.qs[s.i], n = s.qs.length, T = TYPE_INFO[q.type];
+  const a = s.ans[s.i], revealed = s.mode === 'practice' && a != null;
+  const answeredCount = s.ans.filter(x => x != null).length;
+  const choices = q.choices.map((_, i) => {
+    let st = '';
+    if (revealed) st = i === q.answer ? 'right' : i === a ? 'wrong' : 'dim';
+    else if (a === i) st = 'sel';
+    return choiceHtml(q, i, st);
+  }).join('');
+  const isLast = s.i === n - 1;
+  let fb = '';
+  if (revealed) {
+    const ok = a === q.answer;
+    fb = `<div class="feedback ${ok ? 'ok' : 'no'}"><h4>${ok ? '✓ ' + pick(['Correct!', 'Nice work!', 'Exactly right!', 'You got it!']) : `✗ Not quite — the answer is ${'ABCD'[q.answer]}`}</h4><div class="ex">${q.explain}</div></div>`;
+  }
+  const nav = s.mode === 'practice'
+    ? `<div class="qnav">${revealed ? `<button class="btn c" data-act="next" id="nextBtn">${isLast ? 'See results' : 'Next question'} →</button>` : `<span class="hint">Press <kbd>A</kbd>–<kbd>D</kbd> or <kbd>1</kbd>–<kbd>4</kbd> to answer</span>`}${revealed ? '<span class="hint"><kbd>Enter</kbd> to continue</span>' : ''}</div>`
+    : `<div class="qnav"><button class="btn ghost" data-act="prev" ${s.i === 0 ? 'disabled' : ''}>← Back</button>
+       <button class="btn ghost flag-btn ${s.flags[s.i] ? 'on' : ''}" data-act="flag">⚑ ${s.flags[s.i] ? 'Flagged' : 'Flag'}</button>
+       ${isLast ? `<button class="btn c" data-act="submit">Finish test</button>` : `<button class="btn c" data-act="next">Next →</button>`}
+       <span class="hint"><kbd>←</kbd> <kbd>→</kbd> to move · <kbd>A</kbd>–<kbd>D</kbd> to answer</span></div>`;
+  const palette = s.mode === 'timed' ? `<div class="palette"><div class="lbl"><span>${answeredCount} of ${n} answered</span><span><i style="background:color-mix(in srgb,var(--c) 30%,var(--surface))"></i>answered</span><span><i style="background:var(--warn)"></i>flagged</span></div>
+    <div class="pgrid">${s.qs.map((_, i) => `<button class="${s.ans[i] != null ? 'ans' : ''} ${i === s.i ? 'cur' : ''} ${s.flags[i] ? 'flg' : ''}" data-act="jump" data-i="${i}">${i + 1}</button>`).join('')}</div></div>` : '';
+  const used = (Date.now() - s.start) / 1000;
+  const clock = s.limit ? fmtClock(s.limit - used) : fmtClock(used);
+  const kind = q.kind ? ` · ${q.kind}` : '';
+  return `<div class="quiz" style="--c:var(--c-${s.c})">
+    <div class="qbar">
+      <button class="icon-btn" data-act="exit" title="Leave" aria-label="Leave this set">✕</button>
+      <div class="title"><span class="dotc"></span>${s.title}</div>
+      <div class="count">Question ${s.i + 1} of ${n}</div>
+      <div class="progress"><i style="width:${((s.mode === 'practice' ? s.ans.filter(x => x != null).length : s.i + 1) / n) * 100}%"></i></div>
+      <div class="timer ${s.limit && s.limit - used < 60 ? 'low' : ''}" id="timer" title="${s.limit ? 'Time remaining' : 'Time elapsed'}">${clock}</div>
+      ${s.mode === 'timed' ? '<button class="btn ghost" data-act="submit">Submit</button>' : ''}
+    </div>
+    <div class="qwrap ${q.passage ? 'split' : ''}">
+      ${q.passage ? renderPassage(q.passage) : ''}
+      <div>
+        <div class="qcard">
+          <div class="qtype">${T.label}${kind}</div>
+          <div class="instr">${T.instr}</div>
+          <div class="stem">${q.stem}</div>
+          ${q.fig ? q.fig : ''}
+          <div class="choices">${choices}</div>
+          ${fb}
+          ${nav}
+        </div>
+        ${palette}
+      </div>
+    </div>
+  </div>`;
+}
+function choose(i) {
+  const s = session; if (!s || s.done) return;
+  if (s.mode === 'practice') {
+    if (s.ans[s.i] != null) return;
+    s.ans[s.i] = i; record(s.qs[s.i], i === s.qs[s.i].answer); save();
+    renderKeepScroll();
+    const fb = app.querySelector('.feedback'); if (fb && fb.getBoundingClientRect().bottom > innerHeight) fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  } else { s.ans[s.i] = s.ans[s.i] === i ? null : i; renderKeepScroll(); }
+}
+function renderKeepScroll() {
+  const y = scrollY, p = document.getElementById('passage'), py = p ? p.scrollTop : 0;
+  render(); window.scrollTo(0, y); const p2 = document.getElementById('passage'); if (p2) p2.scrollTop = py;
+}
+function move(d) {
+  const s = session; const ni = s.i + d; if (ni < 0 || ni >= s.qs.length) return;
+  const samePassage = s.qs[ni].passage && s.qs[ni].passage === s.qs[s.i].passage;
+  s.i = ni; if (samePassage) renderKeepScroll(); else { render(); window.scrollTo(0, 0); }
+}
+function next() {
+  const s = session; if (!s) return;
+  if (s.mode === 'practice') { if (s.ans[s.i] == null) return; if (s.i === s.qs.length - 1) return finish(); move(1); }
+  else { if (s.i === s.qs.length - 1) return trySubmit(); move(1); }
+}
+function trySubmit() {
+  const s = session, blank = s.ans.filter(a => a == null).length, flagged = s.flags.filter(Boolean).length;
+  modal('Finish the test?', blank ? `You have <b>${blank}</b> unanswered question${blank > 1 ? 's' : ''}. On the ISEE there’s no penalty for guessing, so it’s worth answering every question.` : flagged ? `You flagged ${flagged} question${flagged > 1 ? 's' : ''} to review. Submit anyway?` : 'All questions answered. Ready to see your score?',
+    [['Keep working', null, 'ghost'], ['Submit', finish]]);
+}
+function finish() {
+  const s = session; if (!s || s.done) return;
+  s.done = true; s.doneAt = Date.now(); stopTimer(); closeModal();
+  const secs = Math.round((Date.now() - s.start) / 1000);
+  let c = 0; s.qs.forEach((q, i) => { const ok = s.ans[i] === q.answer; if (ok) c++; if (s.mode === 'timed') record(q, ok); });
+  const answered = s.ans.filter(a => a != null).length;
+  if (s.mode === 'practice' && answered === 0) { session = null; return go('home'); }
+  const n = s.mode === 'practice' ? answered : s.qs.length;
+  store.hist.push({ t: Date.now(), sec: s.sec || 'mixed', title: s.title, L: s.L, mode: s.mode, c, n, secs });
+  store.hist = store.hist.slice(-200); markDay(); save();
+  lastResult = s; reviewFilter = c === n ? 'all' : 'missed'; session = null;
+  view = 'results'; render(); window.scrollTo(0, 0);
+  if (n && c / n >= .8) confetti();
+}
+function confirmExit(onYes) {
+  const s = session;
+  const answered = s.ans.filter(a => a != null).length;
+  if (s.mode === 'practice' && answered > 0) return modal('Leave this set?', `You’ve answered ${answered} question${answered > 1 ? 's' : ''}. Finish now to see your results, or leave without them.`,
+    [['Keep going', null, 'ghost'], ['Leave', () => { closeModal(); onYes(); }, 'ghost'], ['See results', finish]]);
+  modal('Leave this set?', s.mode === 'timed' ? 'Your answers for this timed test won’t be scored.' : 'You haven’t answered any questions yet.',
+    [['Keep going', null, 'ghost'], ['Leave', () => { closeModal(); onYes(); }, 'danger']]);
+}
+
+// ================= Results =================
+function renderResults() {
+  const s = lastResult, practice = s.mode === 'practice';
+  const items = s.qs.map((q, i) => ({ q, i, a: s.ans[i] })).filter(x => !practice || x.a != null);
+  const n = items.length, c = items.filter(x => x.a === x.q.answer).length, p = pct(c, n);
+  const secs = Math.round(((s.doneAt || Date.now()) - s.start) / 1000);
+  const msg = p >= 90 ? 'Outstanding!' : p >= 80 ? 'Great job!' : p >= 65 ? 'Solid work!' : p >= 50 ? 'Good effort — keep going!' : 'Every mistake is a lesson!';
+  const R = 64, C = 2 * Math.PI * R;
+  const byTag = {}; items.forEach(({ q, a }) => { const t = byTag[q.tag] = byTag[q.tag] || { c: 0, t: 0 }; t.t++; if (a === q.answer) t.c++; });
+  const missed = items.filter(x => x.a !== x.q.answer);
+  const shown = reviewFilter === 'missed' ? missed : items;
+  const blankCount = items.filter(x => x.a == null).length;
+  return `<div style="--c:var(--c-${s.c})">
+  <div class="res-top">
+    <div class="ring"><svg width="150" height="150"><circle cx="75" cy="75" r="${R}" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="${accColor(p)}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - p / 100)}" style="transition:stroke-dashoffset 1s"/></svg>
+      <div class="lbl"><div><b>${p}%</b><span>${c} of ${n}</span></div></div></div>
+    <div><h1>${msg}</h1>
+      <p>${s.title} · ${LEVELS[s.L].name} · ${practice ? 'Practice' : 'Timed test'} · ${fmtClock(secs)} ${s.limit ? `of ${fmtClock(s.limit)}` : ''}${n ? ` · ${Math.round(secs / n)} sec per question` : ''}${blankCount ? ` · ${blankCount} left blank` : ''}</p>
+      <div class="res-actions">
+        ${missed.length ? `<button class="btn c" data-act="retry-missed">Retry the ${missed.length} I missed</button>` : ''}
+        ${s.sec ? `<button class="btn ${missed.length ? 'ghost' : 'c'}" data-act="again">New set</button>` : `<button class="btn ghost" data-act="mixed">New mixed set</button>`}
+        <button class="btn ghost" data-act="go" data-v="home">Home</button>
+      </div></div>
+  </div>
+  ${Object.keys(byTag).length > 1 ? `<div class="breakdown"><h2 style="font-size:19px;margin-bottom:10px">By topic</h2>${Object.entries(byTag).map(([t, v]) => { const pp = pct(v.c, v.t); return `<div class="brow"><div>${t}</div><div class="bar"><i style="width:${pp}%;background:${accColor(pp)}"></i></div><div class="n">${v.c}/${v.t}</div></div>`; }).join('')}</div>` : ''}
+  <div class="sec-title"><h2>Review</h2><div class="review-tabs seg"><button class="${reviewFilter === 'missed' ? 'on' : ''}" data-act="rfilter" data-v="missed">Missed (${missed.length})</button><button class="${reviewFilter === 'all' ? 'on' : ''}" data-act="rfilter" data-v="all">All (${n})</button></div></div>
+  ${shown.length ? shown.map(({ q, i, a }) => reviewItem(q, i, a, reviewFilter === 'missed')).join('') : `<div class="panel empty">Nothing missed — perfect score! 🎉</div>`}
+  </div>`;
+}
+const strip = h => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+function reviewItem(q, i, a, open) {
+  const ok = a === q.answer;
+  const ch = q.choices.map((c, k) => `<div class="choice ${k === q.answer ? 'right' : k === a ? 'wrong' : 'dim'}"><span class="letter">${'ABCD'[k]}</span><span>${c}</span>${k === a ? `<span class="mark">${ok ? 'Your answer ✓' : 'Your answer'}</span>` : k === q.answer ? '<span class="mark">Correct</span>' : ''}</div>`).join('');
+  const preview = q.passage ? `${q.passage.title}: ${strip(q.stem)}` : strip(q.stem).slice(0, 140);
+  return `<details class="rv ${ok ? 'ok' : 'no'}" ${open ? 'open' : ''}><summary><span class="num">${i + 1}</span><span class="badge ${ok ? 'ok' : a == null ? 'skip' : 'no'}">${ok ? 'Correct' : a == null ? 'Blank' : 'Missed'}</span><span class="q">${esc(preview)}</span></summary>
+    <div class="body">${q.passage ? `<div class="instr">From “${q.passage.title}”</div>` : ''}<div class="stem">${q.stem}</div>${q.fig || ''}<div class="choices">${ch}</div><div class="exbox">${q.explain}</div></div></details>`;
+}
+
+// ================= Progress =================
+function renderProgress() {
+  const L = store.level;
+  const cards = ['verbal', 'quant', 'reading', 'math'].map(id => {
+    const S = SECTIONS[id]; const tags = id === 'quant' && L === 1 ? ['Quantitative Reasoning'] : S.tags; const st = tagStats(L, tags), p = pct(st.c, st.t);
+    return `<div class="panel" style="--c:var(--c-${S.c});margin:0"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px"><h2 style="margin:0;font-size:18px">${S.name}</h2><b style="font-family:Fraunces,serif;font-size:24px;color:${st.t ? accColor(p) : 'var(--faint)'}">${st.t ? p + '%' : '—'}</b></div>
+      ${tags.map(t => { const v = (store.stats[L] || {})[t] || { c: 0, t: 0 }, pp = pct(v.c, v.t); return `<div class="brow" style="grid-template-columns:1fr 1fr 56px"><div style="font-size:13.5px">${t}</div><div class="bar"><i style="width:${pp}%;background:${v.t ? accColor(pp) : 'transparent'}"></i></div><div class="n">${v.t ? `${v.c}/${v.t}` : '—'}</div></div>`; }).join('')}</div>`;
+  }).join('');
+  const hist = store.hist.slice().reverse().slice(0, 15);
+  const words = Object.entries(store.words).sort((a, b) => b[1].n - a[1].n);
+  return `<div class="page-head"><h1>Your progress</h1><p>${LEVELS[L].name} · Accuracy by section and question type. Switch levels from the top-right menu.</p></div>
+  <div class="pgrid2">${cards}</div>
+  <div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px"><h2 style="margin:0">Words to review</h2>${words.length ? `<button class="btn c" style="--c:var(--c-verbal)" data-act="practice-words">Practice these words</button>` : ''}</div>
+    ${words.length ? `<div class="words">${words.map(([w, v]) => `<div class="word"><b>${w}</b> <span>— ${v.m}</span></div>`).join('')}</div><p class="empty">Missed synonyms appear here and are mixed back into your Verbal practice until you get them right.</p>` : '<div class="empty">Synonyms you miss will show up here so you can study them.</div>'}</div>
+  <div class="panel"><h2>Recent sets</h2>${hist.length ? `<table class="hist"><tr><th>Date</th><th>Section</th><th>Level</th><th>Mode</th><th>Score</th></tr>${hist.map(h => `<tr><td>${new Date(h.t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</td><td>${h.title}</td><td>${LEVELS[h.L].short}</td><td>${h.mode === 'timed' ? 'Timed' : 'Practice'}</td><td><b style="color:${accColor(pct(h.c, h.n))}">${pct(h.c, h.n)}%</b> <span style="color:var(--faint)">(${h.c}/${h.n})</span></td></tr>`).join('')}</table>` : '<div class="empty">Finish a practice set to see it here.</div>'}</div>
+  <div class="panel"><h2>Saved data</h2>
+    <p class="empty" style="margin:0 0 14px">Everything is stored only in this browser on this device${storedSize() ? ` (about ${storedSize()} KB)` : ''}. Nothing is sent anywhere.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn ghost" data-act="reset">Reset progress</button>
+      <button class="btn danger" data-act="erase">Erase all saved data</button>
+    </div>
+    <p class="empty" style="margin:12px 0 0"><b>Reset progress</b> clears scores, history, streak, and review words but keeps the name, level, theme, and essay draft. <b>Erase all saved data</b> removes everything, including those, and starts fresh.</p></div>`;
+}
+
+// ================= Tips =================
+function renderTips() {
+  const L = store.level;
+  const rows = ['verbal', 'quant', 'reading', 'math'].map(id => `<tr><td><b>${SECTIONS[id].name}</b></td><td>${SECTIONS[id].full[L]}</td><td>${SECTIONS[id].min[L]} min</td></tr>`).join('');
+  const box = (c, ic, title, items) => `<div class="panel" style="--c:var(--c-${c})"><h3><span class="ic">${ic}</span>${title}</h3><ul>${items.map(i => `<li>${i}</li>`).join('')}</ul></div>`;
+  return `<div class="page-head"><h1>Test guide</h1><p>What to expect on the ISEE ${LEVELS[L].name} (${LEVELS[L].grades.toLowerCase()}) and how to approach each section.</p></div>
+  <div class="panel"><h2>Test format</h2><table class="fmt-table"><tr><th>Section</th><th>Questions</th><th>Time</th></tr>${rows}<tr><td><b>Essay</b> (unscored, sent to schools)</td><td>1 prompt</td><td>30 min</td></tr></table>
+  <p class="empty" style="margin-top:10px">Scores are reported as percentiles and stanines (1–9) compared with other students in the same grade. Some questions on the real test are unscored experimental items, and there is no penalty for wrong answers. Check ERB’s official site for the latest format details.</p></div>
+  <div class="tips">
+    ${box('verbal', 'Aa', 'Verbal Reasoning', ['<b>Synonyms:</b> think of the word’s meaning <i>before</i> looking at the choices, then find the closest match.', 'Decide whether the word feels positive or negative — eliminate choices with the wrong “charge.”', 'Watch out for look-alike traps (WARY vs. weary, NOTORIOUS vs. noticeable).', '<b>Sentence completions:</b> find the clue words. <i>Because, so, and</i> continue an idea; <i>although, but, despite, unlike</i> reverse it.', 'For two-blank questions, check one blank at a time and eliminate any choice where either word doesn’t fit.'])}
+    ${box('quant', '?', 'Quantitative Reasoning', ['Read carefully: what is the question <i>actually</i> asking for?', 'Estimate first to eliminate unreasonable choices.', 'Try plugging the answer choices into the problem.', L > 1 ? '<b>Quantitative comparisons:</b> A = Column A bigger, B = Column B bigger, C = equal, D = can’t tell. If there are no variables, the answer is never D.' : 'Draw a quick picture or table for word problems.', L > 1 ? 'With variables, test 0, 1, a negative number, and a fraction. If the result changes, choose D.' : 'Look for patterns — many questions reward reasoning more than long calculations.'])}
+    ${box('reading', '¶', 'Reading Comprehension', ['Read the passage actively: after each paragraph, ask “what’s the point here?”', '<b>Main idea</b> answers cover the whole passage, not just one detail.', 'For <b>vocabulary in context</b>, reread the sentence and plug in each choice.', 'For <b>inference</b> questions, choose what the passage strongly suggests — not something that merely could be true.', 'Be wary of extreme words like <i>always, never, only</i> in answer choices.'])}
+    ${box('math', 'π', 'Mathematics Achievement', ['No calculators — practice mental math and clean scratch work.', 'Know your formulas: area and perimeter, circle area (πr²) and circumference (2πr), the Pythagorean theorem, and mean, median, and mode.', 'Simplify fractions and double-check signs with negative numbers.', 'If stuck, skip and return — every question is worth the same.', 'Use leftover time to check answers to questions you flagged.'])}
+  </div>`;
+}
+
+// ================= Essay =================
+function newPrompt() { const list = ESSAYS[store.level]; let p; do p = pick(list); while (list.length > 1 && p === essayState.prompt); essayState.prompt = p; }
+function renderEssay() {
+  if (!essayState.prompt) newPrompt();
+  const words = (store.essay.trim().match(/\S+/g) || []).length;
+  return `<div class="page-head"><h1>Essay practice</h1><p>The ISEE essay isn’t scored, but a copy goes to every school you apply to, so it’s worth practicing. You get 30 minutes.</p></div>
+  <div class="essay-grid" style="--c:var(--c-essay)">
+    <div class="panel" style="margin:0"><div class="qtype" style="color:var(--c-essay)">${LEVELS[store.level].name} prompt</div><div class="prompt">${essayState.prompt}</div>
+      <textarea class="essay" id="essayText" placeholder="Start writing here… (your draft is saved automatically on this device)">${esc(store.essay)}</textarea>
+      <div class="essay-meta"><span id="wc">${words} words</span><button class="btn ghost" data-act="essay-new">New prompt</button></div></div>
+    <div>
+      <div class="panel"><div class="big-timer" id="essayTimer">${fmtClock(essayState.left)}</div>
+        <div style="display:flex;gap:8px;justify-content:center"><button class="btn c" style="--c:var(--c-essay)" data-act="essay-timer">${essayState.running ? 'Pause' : essayState.left < 1800 ? 'Resume' : 'Start 30:00'}</button><button class="btn ghost" data-act="essay-reset">Reset</button></div></div>
+      <div class="panel"><h2 style="font-size:17px">Checklist</h2><ul class="check">
+        ${['Spend 3–5 minutes planning before you write', 'Clear opening that answers the prompt', 'Two or three body paragraphs with specific examples', 'A conclusion that wraps up your main idea', 'Varied sentences and precise word choice', 'Save 3 minutes to reread and fix errors'].map(t => `<li><input type="checkbox"><span>${t}</span></li>`).join('')}
+      </ul></div>
+    </div>
+  </div>`;
+}
+function bindEssay() {
+  const ta = document.getElementById('essayText');
+  ta.addEventListener('input', () => { store.essay = ta.value; save(); document.getElementById('wc').textContent = `${(ta.value.trim().match(/\S+/g) || []).length} words`; });
+}
+function essayTick() {
+  if (!essayState.running) return;
+  essayState.left--; const el = document.getElementById('essayTimer'); if (el) el.textContent = fmtClock(essayState.left);
+  if (essayState.left <= 0) { essayState.running = false; clearInterval(essayState.id); toast('Time! Pencils down — reread what you wrote.'); if (view === 'essay') renderKeepScroll(); }
+}
+
+// ================= UI helpers =================
+function modal(title, body, buttons) {
+  closeModal();
+  const bg = document.createElement('div'); bg.className = 'modal-bg'; bg.id = 'modal';
+  bg.innerHTML = `<div class="modal" role="dialog" aria-modal="true"><h3>${title}</h3><p>${body}</p><div class="acts">${buttons.map(([t, , cls], i) => `<button class="btn ${cls || ''}" data-mi="${i}">${t}</button>`).join('')}</div></div>`;
+  bg.addEventListener('click', e => { if (e.target === bg) return closeModal(); const b = e.target.closest('[data-mi]'); if (!b) return; const fn = buttons[+b.dataset.mi][1]; closeModal(); if (fn) fn(); });
+  document.body.appendChild(bg); const last = bg.querySelector('.acts button:last-child'); if (last) last.focus();
+}
+function closeModal() { const m = document.getElementById('modal'); if (m) m.remove(); }
+function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 3200); }
+function confetti() {
+  const cols = ['var(--c-verbal)', 'var(--c-quant)', 'var(--c-reading)', 'var(--c-math)', 'var(--primary)'];
+  for (let i = 0; i < 70; i++) { const e = document.createElement('i'); e.className = 'confetti'; e.style.left = Math.random() * 100 + 'vw'; e.style.background = cols[i % cols.length];
+    e.style.animationDuration = 1.8 + Math.random() * 1.6 + 's'; e.style.animationDelay = Math.random() * .5 + 's'; document.body.appendChild(e); setTimeout(() => e.remove(), 4200); }
+}
+function applyTheme() { if (store.theme) document.documentElement.dataset.theme = store.theme; else delete document.documentElement.dataset.theme; }
+function levelMenu() {
+  modal('Choose your test level', 'The ISEE has different versions depending on the grade your student is applying to.', [
+    ...[1, 2, 3].map(l => [`${LEVELS[l].short}${l === store.level ? ' ✓' : ''}`, () => setLevel(l), l === store.level ? '' : 'ghost'])]);
+}
+function setLevel(l) { store.level = l; save(); if (view === 'setup') openSetup(setup.sec); else render(); }
+
+// ================= Events =================
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el || el.closest('#modal')) return;
+  const a = el.dataset.act, v = el.dataset.v;
+  switch (a) {
+    case 'go': return go(v);
+    case 'level': return setLevel(+v);
+    case 'level-menu': return session && !session.done ? toast('Finish or leave this set to change levels.') : levelMenu();
+    case 'theme': { const dark = matchMedia('(prefers-color-scheme: dark)').matches; const cur = store.theme || (dark ? 'dark' : 'light'); store.theme = cur === 'dark' ? 'light' : 'dark'; save(); return applyTheme(); }
+    case 'edit-name': editingName = true; return render();
+    case 'open': return openSetup(v);
+    case 'set': setup[el.dataset.k] = v; return renderKeepScroll();
+    case 'start': { const L = store.level; const qs = buildQuestions(setup.sec, setup.focus, setup.len, L); return startSession(qs, { sec: setup.sec, mode: setup.mode, L }); }
+    case 'mixed': return startSession(buildMixed(store.level), { sec: null, mode: 'practice', L: store.level, title: 'Mixed Review' });
+    case 'choose': return choose(+el.dataset.i);
+    case 'next': return next();
+    case 'prev': return move(-1);
+    case 'jump': { const s = session; const ni = +el.dataset.i; const same = s.qs[ni].passage && s.qs[ni].passage === s.qs[s.i].passage; s.i = ni; return same ? renderKeepScroll() : (render(), window.scrollTo(0, 0)); }
+    case 'flag': session.flags[session.i] = !session.flags[session.i]; return renderKeepScroll();
+    case 'submit': return trySubmit();
+    case 'exit': return confirmExit(() => { endSession(); view = 'home'; render(); });
+    case 'rfilter': reviewFilter = v; return renderKeepScroll();
+    case 'retry-missed': { const s = lastResult; const qs = s.qs.filter((q, i) => s.ans[i] !== q.answer && (s.mode === 'timed' || s.ans[i] != null)).map(q => { const order = shuffle([0, 1, 2, 3]); const nq = Object.assign({}, q, { choices: q.qc ? q.choices : order.map(k => q.choices[k]) }); nq.answer = q.qc ? q.answer : order.indexOf(q.answer); return nq; });
+      return startSession(qs, { sec: s.sec, mode: 'practice', L: s.L, title: (s.title || '') + ' · Retry' }); }
+    case 'again': return openSetup(lastResult.sec);
+    case 'practice-words': { const L = store.level; const ws = shuffle(SYN.filter(s => store.words[s.w])).slice(0, 20); return startSession(ws.map(w => synQ(w, L)), { sec: 'verbal', mode: 'practice', L, title: 'Word Review' }); }
+    case 'reset': return modal('Reset all progress?', 'This clears your history, accuracy stats, streak, and saved words on this device. It can’t be undone.', [['Cancel', null, 'ghost'], ['Reset', () => { const keep = { name: store.name, level: store.level, theme: store.theme }; store = Object.assign(def(), keep); save(); render(); toast('Progress reset.'); }, 'danger']]);
+    case 'erase': return modal('Erase all saved data?', 'This permanently deletes everything this app has saved in this browser: progress, history, review words, name, level, theme, and essay draft. It can’t be undone.', [['Cancel', null, 'ghost'], ['Erase everything', () => {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      essayState.running = false; clearInterval(essayState.id); essayState = { prompt: null, left: 30 * 60, running: false, id: null };
+      store = def(); lastResult = null; editingName = false; applyTheme(); view = 'home'; render(); window.scrollTo(0, 0); toast('All saved data erased.'); }, 'danger']]);
+    case 'essay-new': newPrompt(); return renderKeepScroll();
+    case 'essay-timer': essayState.running = !essayState.running; clearInterval(essayState.id); if (essayState.running) essayState.id = setInterval(essayTick, 1000); return renderKeepScroll();
+    case 'essay-reset': essayState.running = false; clearInterval(essayState.id); essayState.left = 1800; return renderKeepScroll();
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input, textarea')) {
+    if (e.target.id === 'nameInput' && e.key === 'Enter') e.target.blur();
+    return;
+  }
+  if (document.getElementById('modal')) { if (e.key === 'Escape') closeModal(); return; }
+  if (view !== 'quiz' || !session || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase(); const map = { a: 0, b: 1, c: 2, d: 3, 1: 0, 2: 1, 3: 2, 4: 3 };
+  if (k in map) { e.preventDefault(); return choose(map[k]); }
+  if (k === 'enter') { e.preventDefault(); return next(); }
+  if (session.mode === 'timed' && k === 'arrowright') return move(1);
+  if (session.mode === 'timed' && k === 'arrowleft') return move(-1);
+});
+document.addEventListener('focusout', e => {
+  if (e.target.id === 'nameInput') {
+    store.name = e.target.value.trim().slice(0, 24); editingName = false; save();
+    // Swap only the input (not the whole page) so the click that caused the blur still lands.
+    if (store.name) e.target.outerHTML = `<button class="name-edit" data-act="edit-name" title="Change name">${esc(store.name)}</button>`;
+  }
+});
+
+// Developer self-check: run checkGenerators() in the console to stress-test every generator.
+function checkGenerators(perGen = 300) {
+  const problems = [];
+  for (const L of [1, 2, 3]) {
+    for (const g of GENS.filter(g => g.lv.includes(L))) for (let i = 0; i < perGen; i++) {
+      const q = genOne(g.fn, L);
+      if (!q) { problems.push(`${g.id} L${L}: could not generate a valid question`); break; }
+      const bad = q.choices.some(c => /NaN|undefined|Infinity|null/.test(c)) || /NaN|undefined|Infinity/.test(q.stem + q.explain);
+      if (bad) { problems.push(`${g.id} L${L}: ${strip(q.stem)} | ${q.choices.join(' / ')}`); break; }
+    }
+    if (L > 1) for (const f of QC_GENS) for (let i = 0; i < perGen; i++) { const q = genOne(f, L); if (!q || /NaN|undefined/.test(q.stem + q.explain)) { problems.push(`QC ${f.name} L${L}`); break; } }
+  }
+  return problems.length ? problems : 'All generators OK';
+}
+
+applyTheme();
+render();
+</script>
+</body>
+</html>
